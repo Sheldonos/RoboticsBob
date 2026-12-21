@@ -1,0 +1,1478 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "RoboticsBob",
+      "version": "3.2.0-alpha.1",
+      "description": "Optional CPython 3.12 macOS arm64 dependency inventory. Wheels are staged separately. Excludes the OS, interpreter, compiler and optional external tools."
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/absl-py@2.5.1",
+      "name": "absl-py",
+      "version": "2.5.1",
+      "purl": "pkg:pypi/absl-py@2.5.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "absl_py-2.5.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "purl": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "aiohappyeyeballs-2.7.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiohttp@3.14.5",
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "purl": "pkg:pypi/aiohttp@3.14.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d079c0a0135c36e7beb6f1c88087c8f108dc5891cdd0b5eafa778421bda70ed2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "aiohttp-3.14.5-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiosignal@1.4.0",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/aiosignal@1.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "aiosignal-1.4.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/attrs@26.1.0",
+      "name": "attrs",
+      "version": "26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "attrs-26.1.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cadquery@2.8.0",
+      "name": "cadquery",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/cadquery@2.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0acaddf36415551c26c3f8237907980ba86c277e211c32398121c839f719c81f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "cadquery-2.8.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cadquery-ocp@7.9.3.1.1",
+      "name": "cadquery-ocp",
+      "version": "7.9.3.1.1",
+      "purl": "pkg:pypi/cadquery-ocp@7.9.3.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83b4d8e8d6e25e3ac8868ae998e52e176fc929fd61beaeb3a87af953b93b7ca4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "cadquery_ocp-7.9.3.1.1-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cadquery-ocp-proxy@7.9.3.1.1",
+      "name": "cadquery-ocp-proxy",
+      "version": "7.9.3.1.1",
+      "purl": "pkg:pypi/cadquery-ocp-proxy@7.9.3.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca4164ec4b54956d9fc3e68c67d555b5486cb963c2f71e18df005ba16b921c91"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "cadquery_ocp_proxy-7.9.3.1.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/casadi@3.8.2",
+      "name": "casadi",
+      "version": "3.8.2",
+      "purl": "pkg:pypi/casadi@3.8.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7bd66af729e7984789142888607acfbdc1fe12f034a46b249faee3cffe759c1d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "casadi-3.8.2-cp311-abi3-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cloudpickle@3.1.3",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "purl": "pkg:pypi/cloudpickle@3.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "cloudpickle-3.1.3-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/contourpy@1.4.0",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/contourpy@1.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cryptography@51.0.1",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd30acaa76c9f3a0037cb2a9250558bf207b98b9fc97dc1322654986f8a789c2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cycler@0.12.1",
+      "name": "cycler",
+      "version": "0.12.1",
+      "purl": "pkg:pypi/cycler@0.12.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "cycler-0.12.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/etils@1.15.0",
+      "name": "etils",
+      "version": "1.15.0",
+      "purl": "pkg:pypi/etils@1.15.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b9e7f3d7ab980c564245cd54e2b928e6abcb0521d6042ad3fdb13eea725309f0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "etils-1.15.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/ezdxf@1.4.5",
+      "name": "ezdxf",
+      "version": "1.4.5",
+      "purl": "pkg:pypi/ezdxf@1.4.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e78a6b6aaac31f915026694f669cb3172636380caad9ec41007636f034013106"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "ezdxf-1.4.5-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/farama-notifications@0.0.6",
+      "name": "farama-notifications",
+      "version": "0.0.6",
+      "purl": "pkg:pypi/farama-notifications@0.0.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f84839188efa1ce5bb361c2a84881b2dc2c0d0d7fb661ff00421820170930935"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "farama_notifications-0.0.6-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/filelock@4.7.0",
+      "name": "filelock",
+      "version": "4.7.0",
+      "purl": "pkg:pypi/filelock@4.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "filelock-4.7.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/flatbuffers@26.12.11",
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "purl": "pkg:pypi/flatbuffers@26.12.11",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "flatbuffers-26.12.11-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fonttools@4.69.1",
+      "name": "fonttools",
+      "version": "4.69.1",
+      "purl": "pkg:pypi/fonttools@4.69.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42d8b7c35023553e4adeaab89266fbcf47871675bea53111c93c030e733c3160"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/frozenlist@1.8.0",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "purl": "pkg:pypi/frozenlist@1.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f833670942247a14eafbb675458b4e61c82e002a148f49e68257b79296e865c4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "frozenlist-1.8.0-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fsspec@2026.9.0",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "purl": "pkg:pypi/fsspec@2026.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "fsspec-2026.9.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/glfw@2.11.1",
+      "name": "glfw",
+      "version": "2.11.1",
+      "purl": "pkg:pypi/glfw@2.11.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "664b45deedd4eceba6999a2f2dbec53fb76cb49b3c6291fb6413eead0e748356"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "glfw-2.11.1-py2.py3-none-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/gymnasium@1.2.3",
+      "name": "gymnasium",
+      "version": "1.2.3",
+      "purl": "pkg:pypi/gymnasium@1.2.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e6314bba8f549c7fdcc8677f7cd786b64908af6e79b57ddaa5ce1825bffb5373"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "gymnasium-1.2.3-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.22",
+      "name": "idna",
+      "version": "3.22",
+      "purl": "pkg:pypi/idna@3.22",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "idna-3.22-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jinja2@3.1.6",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "jinja2-3.1.6-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema@4.26.0",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "jsonschema-4.26.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "jsonschema_specifications-2025.9.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/kiwisolver@1.5.1",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "purl": "pkg:pypi/kiwisolver@1.5.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1798e83840c3f627246104c4d8a9639c60fa068adf9ce92b61791781fa8a68c1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/llvmlite@0.50.0",
+      "name": "llvmlite",
+      "version": "0.50.0",
+      "purl": "pkg:pypi/llvmlite@0.50.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "55f50a6b7c0b8de88b05d6bc407d70a60486ce024013997dc97e202bd187c75b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "llvmlite-0.50.0-cp312-cp312-macosx_12_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0930db9bdc62d22944e10b066448bb65dc9abe9112880c7cab8da54db4284d5f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/matplotlib@3.11.2",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "purl": "pkg:pypi/matplotlib@3.11.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ef31985c4dedb5f1424e1aec6849a47dd37689cb7fa3c20b1b82187f26806261"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/ml-dtypes@0.7.0",
+      "name": "ml-dtypes",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/ml-dtypes@0.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3cfe29fc79a00f4555c5319a32c549c10ec075ec888974ab4c0a59598e1f0f48"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "ml_dtypes-0.7.0-cp312-cp312-macosx_10_13_universal2.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/more-itertools@11.2.1",
+      "name": "more-itertools",
+      "version": "11.2.1",
+      "purl": "pkg:pypi/more-itertools@11.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "more_itertools-11.2.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mpmath@1.3.0",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/mpmath@1.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "mpmath-1.3.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/msgpack@1.2.4",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/msgpack@1.2.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "112933726919f4239646cca9572e2c2fa5626358c670da8440aac09403100a48"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "msgpack-1.2.4-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mujoco@3.6.0",
+      "name": "mujoco",
+      "version": "3.6.0",
+      "purl": "pkg:pypi/mujoco@3.6.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ea71750f8cbe24b02a091093592f08fb71c95692b43c25e87dabe496ace0bb55"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "mujoco-3.6.0-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/multidict@7.3.0",
+      "name": "multidict",
+      "version": "7.3.0",
+      "purl": "pkg:pypi/multidict@7.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9e257e193b5fbea8935d424ee6cf514c13c86c3e4781409438f8ab639e02f2bc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "multidict-7.3.0-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/multimethod@1.12",
+      "name": "multimethod",
+      "version": "1.12",
+      "purl": "pkg:pypi/multimethod@1.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd0c473c43558908d97cc06e4d68e8f69202f167db46f7b4e4058893e7dbdf60"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "multimethod-1.12-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/networkx@3.7",
+      "name": "networkx",
+      "version": "3.7",
+      "purl": "pkg:pypi/networkx@3.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "networkx-3.7-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/nlopt@2.11.0",
+      "name": "nlopt",
+      "version": "2.11.0",
+      "purl": "pkg:pypi/nlopt@2.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "251b51a6b4ee761945211c9213c97d2c6a6d444138fa15547dd77b83f6bbe1e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "nlopt-2.11.0-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numba@0.68.1",
+      "name": "numba",
+      "version": "0.68.1",
+      "purl": "pkg:pypi/numba@0.68.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7de5e5d00e6c8967fc861be2a015eb8ad701ab3cf65d7f4a2c4d950990cf65d3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "numba-0.68.1-cp312-cp312-macosx_12_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.4.6",
+      "name": "numpy",
+      "version": "2.4.6",
+      "purl": "pkg:pypi/numpy@2.4.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3213d622a0283a39a93d188f3cf72b26862df52fbb4ca3697f51705016523d41"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "numpy-2.4.6-cp312-cp312-macosx_14_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/onnx@1.21.0",
+      "name": "onnx",
+      "version": "1.21.0",
+      "purl": "pkg:pypi/onnx@1.21.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fc2635400fe39ff37ebc4e75342cc54450eadadf39c540ff132c319bf4960095"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "onnx-1.21.0-cp312-abi3-macosx_12_0_universal2.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/onnxruntime@1.25.1",
+      "name": "onnxruntime",
+      "version": "1.25.1",
+      "purl": "pkg:pypi/onnxruntime@1.25.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "66e52f7a30d1f780a34aa84d68a0a04d382d9f5b141884ecbf45b7566b9fbde9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "onnxruntime-1.25.1-cp312-cp312-macosx_14_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opencv-python-headless@5.1.0.95",
+      "name": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "purl": "pkg:pypi/opencv-python-headless@5.1.0.95",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "512f5c704eeedd0c550cf2daca42e4312f6d30bb047680f1563c661eb9ee7e82"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "opencv_python_headless-5.1.0.95-cp37-abi3-macosx_15_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "packaging-26.4-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/propcache@0.5.4",
+      "name": "propcache",
+      "version": "0.5.4",
+      "purl": "pkg:pypi/propcache@0.5.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "87a3caecf8095e48dc72f84bfa42e23a848cf410cc9cc13031fba4869b706a21"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "propcache-0.5.4-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/protobuf@7.37.1",
+      "name": "protobuf",
+      "version": "7.37.1",
+      "purl": "pkg:pypi/protobuf@7.37.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyarrow@23.0.1",
+      "name": "pyarrow",
+      "version": "23.0.1",
+      "purl": "pkg:pypi/pyarrow@23.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4b0dbfa124c0bb161f8b5ebb40f1a680b70279aa0c9901d44a2b5a20806039f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "pyarrow-23.0.1-cp312-cp312-macosx_12_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "pycparser-3.12-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyopengl@4.0.0",
+      "name": "pyopengl",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/pyopengl@4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0defe8fb3b230d6e29e19c0527825d2a49bef2837be0c5a0b41885e14b05624f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "pyopengl-4.0.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyparsing@3.3.4",
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "purl": "pkg:pypi/pyparsing@3.3.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "pyparsing-3.3.4-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dateutil@4.0.0",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "python_dateutil-4.0.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.5",
+      "name": "pyyaml",
+      "version": "6.0.5",
+      "purl": "pkg:pypi/pyyaml@6.0.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33484b3c959ab405a3b120f664b0d8eb6aeae302b4e3fe3eab0e558d9eac7b5c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/referencing@0.37.0",
+      "name": "referencing",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "referencing-0.37.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rpds-py@2026.9.1",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e21c1429e205828ea886a2293a4a2c8e01f4c25d9893ca330e97a6cf73f52e7b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/runtype@0.5.3",
+      "name": "runtype",
+      "version": "0.5.3",
+      "purl": "pkg:pypi/runtype@0.5.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ea8cc6828217ebfda5c159dce969e832efd865a09d6ad1fc993f5bf5e1a627ee"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "runtype-0.5.3-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/scipy@1.18.1",
+      "name": "scipy",
+      "version": "1.18.1",
+      "purl": "pkg:pypi/scipy@1.18.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7bbf207c4453ce1ad2e00b17313852b33310b83090c2311bdaf97f93c0380d12"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/setuptools@84.2.1",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "purl": "pkg:pypi/setuptools@84.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "setuptools-84.2.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/stable-baselines3@2.9.2",
+      "name": "stable-baselines3",
+      "version": "2.9.2",
+      "purl": "pkg:pypi/stable-baselines3@2.9.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b7db1789bea31d43b3e9be4f88abf639549b587f2bf2a2461ee9d3d77c68e96"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "stable_baselines3-2.9.2-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sympy@1.14.0",
+      "name": "sympy",
+      "version": "1.14.0",
+      "purl": "pkg:pypi/sympy@1.14.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "sympy-1.14.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/torch@2.10.0",
+      "name": "torch",
+      "version": "2.10.0",
+      "purl": "pkg:pypi/torch@2.10.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13ec4add8c3faaed8d13e0574f5cd4a323c11655546f91fbe6afa77b57423574"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "torch-2.10.0-2-cp312-none-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trame@4.0.0",
+      "name": "trame",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/trame@4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3c8a89f7a209fea7a595bd877301c851cd0db18cc7620f11b08d4d7966e5dcc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "trame-4.0.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trame-client@4.1.5",
+      "name": "trame-client",
+      "version": "4.1.5",
+      "purl": "pkg:pypi/trame-client@4.1.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7c72572260f76071dbc8647b98b3464d273eae56740da74b7de0c8be980bd3b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "trame_client-4.1.5-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trame-common@1.3.2",
+      "name": "trame-common",
+      "version": "1.3.2",
+      "purl": "pkg:pypi/trame-common@1.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8459f68a35bf9e9c2e6533ff6c3074ed96647ab1af91400c6303650c5c38d321"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "trame_common-1.3.2-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trame-components@2.5.0",
+      "name": "trame-components",
+      "version": "2.5.0",
+      "purl": "pkg:pypi/trame-components@2.5.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "897a6c0ebcc72d95a461bde28d2c2e37c4bc4922013ad07df3a65e64d4884672"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "trame_components-2.5.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trame-server@4.2.0",
+      "name": "trame-server",
+      "version": "4.2.0",
+      "purl": "pkg:pypi/trame-server@4.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5529dc2f6da6c75fdfead39bf9f1ce65a8f326aa7410eb4cf02a93375f2ca912"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "trame_server-4.2.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trame-vtk@2.11.17",
+      "name": "trame-vtk",
+      "version": "2.11.17",
+      "purl": "pkg:pypi/trame-vtk@2.11.17",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8fe2adbe3b6888ad41cb4311421fbd850cece75a801bf8b5f7af5bdc6473bee4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "trame_vtk-2.11.17-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trame-vuetify@3.3.0",
+      "name": "trame-vuetify",
+      "version": "3.3.0",
+      "purl": "pkg:pypi/trame-vuetify@3.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a68a8457a439c1f2d456bfa1004091116a4c9988503f594fd44e980222773f2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "trame_vuetify-3.3.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "typing_extensions-4.16.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tzdata@2026.6",
+      "name": "tzdata",
+      "version": "2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "tzdata-2026.6-py2.py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/vtk@9.6.2",
+      "name": "vtk",
+      "version": "9.6.2",
+      "purl": "pkg:pypi/vtk@9.6.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1eb5368039dd6a88e8102bee1db50e6f1e5a12945887ea1025069a99fb8088e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "vtk-9.6.2-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/wslink@2.7.0",
+      "name": "wslink",
+      "version": "2.7.0",
+      "purl": "pkg:pypi/wslink@2.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1161f0f903eb7857c27d6b29bd2f2d9671f79797651693151cfe82ee3332d646"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "wslink-2.7.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/yarl@1.25.1",
+      "name": "yarl",
+      "version": "1.25.1",
+      "purl": "pkg:pypi/yarl@1.25.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e029648f9c951db30e98a7d7ec90835db88ec4b32820efe2a9bdc2287e032eb6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "yarl-1.25.1-cp312-cp312-macosx_11_0_arm64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/zipp@4.1.2",
+      "name": "zipp",
+      "version": "4.1.2",
+      "purl": "pkg:pypi/zipp@4.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "roboticsbob:wheel",
+          "value": "zipp-4.1.2-py3-none-any.whl"
+        }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@ The lead should name the reviewer and backup, agree on an escalation channel and
 
 **Root lab limitation** · The observation check matches isolated output strings without verifying event order.
 
-**Next engineering check** · Assert the ordered A, unknown, B transition and require last-seen A during occlusion.
+**Ordered check** · Run `python3 -I -B roboticsbob.py lab` in a clean extraction. The launcher checks the A, unknown, B transition and the last-seen A during occlusion.
 
 ## Record the starting point in TAF
 

@@ -11,8 +11,8 @@ The demonstration generator samples two regions. Pickup X is 130–150 mm and Y 
 To add supervised annotations from an isolated simulator, use the header in [teaching-template.csv](../samples/teaching-template.csv). Record one label per row with stage `pick` or `place`, table X and Y in meters and two observed joint angles in radians. Use the same model geometry and verified frame. Preserve the source and review identity separately. For example, from the package root with an existing matching digital project and a new reviewed CSV, run the following.
 
 ```sh
-python -B -m rb.teach ../PicoSCARA-demo/spec/requirements.json ../recording.csv > ../teaching.json
-python -B -m rb iterate ../annotated "Design a tabletop arm for a 10 g cube." --previous ../PicoSCARA-demo --teaching ../teaching.json
+python -B -m rb.teach ../../../PicoSCARA-demo/spec/requirements.json ../../../recording.csv > ../../../teaching.json
+python -B -m rb iterate ../../../annotated "Design a tabletop arm for a 10 g cube." --previous ../../../PicoSCARA-demo --teaching ../../../teaching.json
 ```
 
 Only verified labels within 0.5 mm of the specified simulated pose are admitted. These extend the analytic teacher. The source field is a declaration, not an identity proof. The tests exercise this path with fabricated labels only.
@@ -29,6 +29,6 @@ ONNX 1.21.0 exports two opset 13 heads, each mapping a float64 [1,2] position to
 
 ## Separate reinforcement experiment
 
-`python -B -m rb rl ../centering` runs CPU Stable-Baselines3 2.9.2 PPO with Gymnasium 1.2.3 for 4,096 steps at seed 41. The environment represents a signed one-axis alignment error. Actions change it by 1 mm and a bounded episode ends at center or timeout. The JSON table exports actions for all nonterminal offsets. Evaluation covers six starts including two outside the training start distribution. A failed evaluation stops the command. This policy is never loaded into the arm.
+`python -B -m rb rl ../../../centering` runs CPU Stable-Baselines3 2.9.2 PPO with Gymnasium 1.2.3 for 4,096 steps at seed 41. The environment represents a signed one-axis alignment error. Actions change it by 1 mm and a bounded episode ends at center or timeout. The JSON table exports actions for all nonterminal offsets. Evaluation covers six starts including two outside the training start distribution. A failed evaluation stops the command. This policy is never loaded into the arm.
 
 Vision-language-action, robot foundation models and Isaac Lab remain research routes. The current paired XY labels cannot evaluate language, image-conditioned behavior or generalization to a physical camera. Evaluating those models requires a separate license, model pin, hardware profile, representative observations and a held-out task benchmark. No model download, cloud training, or transfer to a robot was performed.

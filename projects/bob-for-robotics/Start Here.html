@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Start here · RoboticsBob</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e40;--sea:#00665b;--light:#ccf5e8;--rule:#cbd6d4;--muted:#455c68}
+body{background:#f9f8f3;color:var(--ink);margin:0;font:16px/1.5 system-ui,sans-serif}
+a{color:var(--sea);text-underline-offset:4px;font-weight:620;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #dc6700;outline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1210px;margin:auto;padding:0 34px}
+nav,footer,.actions,.head,.top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.top,footer,.head{justify-content:space-between}
+.top{padding-block:20px;gap:12px}
+.brand{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:750;letter-spacing:-.8px}
+.top a{font-size:14px;text-decoration:none;color:var(--ink)}
+.top a:hover{text-decoration:underline}
+header{color:white;background:#0e2c3c}
+.hero{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:18px}
+.copy{padding:45px 0}
+.eyebrow{font:650 12px/1.45 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase;color:#86e6cf}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.4vw,59px);line-height:1.05;margin:18px 0;letter-spacing:-.046em;font-weight:680}
+header p{color:#d6e4e7;max-width:52ch;font-size:17px}
+.actions{margin-top:26px;gap:16px 24px}
+.actions a{color:white;font-size:15px}
+.actions .cta{background:#8de8ce;color:#0b3140;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:700}
+.actions .cta:hover{background:#bcf9e6}
+figure{margin:0;min-width:0}
+figure svg{display:block;width:100%;height:auto}
+section{margin:40px 0}
+.head{gap:8px;margin-bottom:20px}
+h2{font-size:29px;font-weight:680;letter-spacing:-1px;line-height:1.2}
+.head p,.desc{color:var(--muted);font-size:15px}
+.row{display:grid;grid-template-columns:26% 1fr 23%;gap:24px;align-items:center;border-top:1px solid var(--rule);padding:18px 0}
+.row:last-child{border-bottom:1px solid var(--rule)}
+h3{font-size:18px;letter-spacing:-.4px}
+.row h3{display:flex;gap:14px;align-items:baseline}
+.row h3 span{color:var(--sea);font:600 13px ui-monospace,monospace}
+.row a{display:inline-block;font-size:15px;margin-right:10px}
+.row p a{font-weight:540}
+.row p{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{padding:22px 24px;border:1px solid var(--rule);background:#fff;border-radius:9px}
+article>p{margin:8px 0 14px;font-size:15px;color:var(--muted)}
+article a{display:block;padding:5px 0;font-size:15px}
+article .eyebrow{color:var(--sea);margin-bottom:8px}
+aside{background:#e5f1ed;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:30px;border-radius:8px}
+aside p{font-size:15px;margin-top:8px;max-width:60ch}
+aside a{display:inline-block;margin:12px 16px 0 0;font-size:15px}
+footer{margin-top:36px;padding:22px 0;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+footer nav{gap:16px}
+@media(max-width:920px){.grid{grid-template-columns:1fr 1fr}.grid article:last-child{grid-column:1/-1}.hero{grid-template-columns:1fr .85fr}.row{grid-template-columns:30% 1fr}.row>div{grid-column:2}.row{gap:6px 20px}.wrap{padding-inline:24px}}
+@media(max-width:680px){.wrap{padding-inline:20px}.hero,.grid,aside,.row{display:block}.copy{padding:30px 0 6px}.top nav{gap:15px}.top{display:block;padding-block:14px}.brand{margin-bottom:10px}.top a{font-size:13px}figure{max-width:355px;margin:auto}.row p{margin:6px 0 8px}.row{padding-block:17px}article{margin-bottom:14px}aside div+div{margin-top:22px}aside{padding:20px}.head{margin-bottom:14px}section{margin:28px 0}h2{font-size:26px}.actions{gap:15px}.actions a{font-size:14px}}
+@media print{header,article,aside{background:white;color:black}.hero{display:block}.copy{padding:12px 0}.top nav,figure,.actions{display:none}header p,.eyebrow{color:inherit}.row,article{break-inside:avoid}}
+</style></head><body>
+<div class="wrap top"><div class="brand"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#00665b"/><path d="M8 31h16m-10-1 1-8 8-11 8 7v5" stroke="#f9fff9" fill="none" stroke-width="3.5"/><g fill="#86e6cf" stroke="#00665b" stroke-width="1.5"><circle cx="15" cy="22" r="5"/><circle cx="23" cy="11" r="5"/></g></svg>RoboticsBob</div>
+<nav aria-label="Main"><a href="#paths">Choose a task</a><a href="#library">Lab library</a><a href="Guide.html">Handbook</a><a href="Guide.html#onprem">On-premises</a></nav></div>
+<header><div class="wrap hero"><div class="copy">
+<div class="eyebrow">Offline lab &nbsp; / &nbsp; 3.2.0-alpha.1</div>
+<h1>What did the robot actually do?</h1>
+<p>Investigate a camera blind spot, a missed grasp or a warehouse delivery. Compare what the simulator recorded with what a reviewer can confirm.</p>
+<div class="actions"><a class="cta" href="Workbook.html#observation">Try the first case &nbsp; →</a><a href="modules/Start.html">Open operations lab</a></div>
+</div>
+<figure><svg viewBox="0 0 500 356" role="img" aria-label="Illustration of the two-link PicoSCARA arm above a cube. Follow the dashed path from pickup to placement.">
+<defs>
+<pattern id="g" width="68" height="34" patternUnits="userSpaceOnUse"><path d="M0 0L68 34M0 34L68 0" stroke="#205064" stroke-width=".8"/></pattern>
+<linearGradient id="post"><stop stop-color="#357687"/><stop offset=".35" stop-color="#82cabc"/><stop offset=".79" stop-color="#428698"/><stop offset="1" stop-color="#275c72"/></linearGradient>
+<linearGradient id="link"><stop stop-color="#168877"/><stop offset="1" stop-color="#58c7af"/></linearGradient>
+</defs>
+<path fill="url(#g)" d="M4 221 247 99l249 124-244 124Z"/>
+<path d="m33 225 194-97 220 110-194 97Z" fill="none" stroke="#427080"/>
+<g stroke-linejoin="round" stroke="#091e2e" stroke-width="2">
+<path d="m76 212 70-35 69 35v12l-69 35-70-35Z" fill="#236173"/><path d="m76 212 70 35 69-35-69-35Z" fill="#84b8bd"/>
+<g fill="#143b50" stroke="none"><ellipse cx="98" cy="212" rx="5" ry="3"/><ellipse cx="193" cy="212" rx="5" ry="3"/><ellipse cx="146" cy="237" rx="5" ry="3"/></g>
+<path d="M108 134v73a38 19 0 0 0 76 0v-73Z" fill="url(#post)"/><ellipse cx="146" cy="134" rx="38" ry="19" fill="#c7ede3"/>
+<path d="M116 105v30a30 15 0 0 0 60 0v-30" fill="#1f4d60"/>
+<path d="M109 101v19c0 16 38 25 62 13l107-54c9-4 13-9 13-15V47" fill="#158f85"/>
+<path d="M121 88 229 34c31-16 86 10 50 28l-109 55c-31 15-84-13-49-29Z" fill="#8ae4cb"/>
+<ellipse cx="146" cy="102" rx="23" ry="11" fill="#22867d"/><ellipse cx="146" cy="100" rx="15" ry="7" fill="#dafff3"/>
+<path d="M227 42v10a27 14 0 0 0 54 0V42" fill="#153f56"/>
+<path d="M218 37v16c0 5 5 10 14 14l106 53c24 12 63 4 63-12V91Z" fill="url(#link)"/>
+<path d="M230 51c-35-17 14-45 47-28l113 56c34 17-17 44-51 27Z" fill="#d2f3ea"/>
+<ellipse cx="254" cy="37" rx="22" ry="11" fill="#327584"/><ellipse cx="254" cy="36" rx="11" ry="5" fill="#93dfcb"/>
+<path d="M346 108v63l20 10 21-10v-62" fill="url(#post)"/>
+<path d="M343 87v6a23 12 0 0 0 46 0v-6" fill="#164458"/><ellipse cx="366" cy="87" rx="23" ry="12" fill="#65b5b0"/>
+<path d="M355 56v30a11 5 0 0 0 22 0V56" fill="url(#post)"/><ellipse cx="366" cy="56" rx="11" ry="5" fill="#d2f3ea"/>
+<path d="m334 173 31-16 33 16v14l-33 17-31-16Z" fill="#278879"/><path d="m334 173 31 16 33-16-33-16Z" fill="#a3ede0"/>
+<path d="M341 192v27l12 6v-26m27-1v27l12-6v-28" fill="#c6e9e8"/>
+</g>
+<path d="M363 254Q345 294 245 278" fill="none" stroke="#ffca77" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="m220 278 25 12 25-12-25-13Z" stroke="#ffca77" fill="#153e4c" stroke-dasharray="4 4"/>
+<path d="m347 234 19-10 20 10v22l-20 10-19-10Z" fill="#d78242"/><path d="m347 234 19 10 20-10-20-10Z" fill="#ffdf9a"/><path d="M366 244v22l20-10v-22Z" fill="#f3aa59"/>
+<path d="M86 67h46l25 18M402 145h46v44" fill="none" stroke="#74a9b9"/>
+<g fill="#b2e2e3" font-family="ui-monospace,monospace" font-size="12" letter-spacing=".8"><text x="34" y="60">PicoSCARA</text><text x="414" y="138">Z AXIS</text><text x="344" y="303" fill="#ffce87">20 mm CUBE</text></g>
+</svg></figure></div></header>
+<main class="wrap">
+<section id="paths"><div class="head"><h2>Choose a task</h2><p>Open any case in your browser. No sign-in, setup or hardware required.</p></div>
+<div class="row"><h3><span>01</span>Students &amp; teachers</h3><p>Track an object through a camera blind spot. Explain what changed and what remains unknown.</p><div><a href="Workbook.html#observation">Camera exercise →</a></div></div>
+<div class="row"><h3><span>02</span>Workers &amp; supervisors</h3><p>Review two alerts and a failed repair before writing a shift handoff. <a href="modules/Start.html">Inspect the work order</a></p><div><a href="Workbook.html#maintenance">Maintenance case →</a></div></div>
+<div class="row"><h3><span>03</span>Engineers &amp; builders</h3><p>Compare two arm designs. Find out why the connector missed after the camera moved. <a href="modules/Engineering.html">Engineering desk</a></p><div><a href="Workbook.html#assembly">Assembly case →</a></div></div>
+<div class="row"><h3><span>04</span>Researchers</h3><p>Compare the same 20 shifts under two dispatch policies. Check the recovery time trade-off. <a href="Workbook.html#warehouse">Warehouse case</a></p><div><a href="Study.html">Explore paired data →</a></div></div>
+<div class="row"><h3><span>05</span>Public sector &amp; IT</h3><p>Evaluate a disconnected workstation, check the dependency inventory and document limits. <a href="Workbook.html#review">Review exercise</a></p><div><a href="Guide.html#onprem">On-premises guide →</a></div></div>
+</section>
+<section id="library"><div class="head"><h2>Lab library</h2><a href="Guide.html">Browse the handbook →</a></div>
+<div class="grid">
+<article><div class="eyebrow">Design</div><h3>Trace an arm movement</h3><p>Read the drawings and compare a recorded run with a failure.</p>
+<a href="modules/PicoSCARA/operation/replay.html">PicoSCARA replay</a><a href="modules/Short-arm/operation/replay.html">Short-arm replay</a><a href="modules/PicoSCARA/qualification/jam/replay.html">Jammed gripper replay</a><a href="modules/PicoSCARA/mechanical/drawing.svg">Mechanical drawing</a></article>
+<article><div class="eyebrow">Operations</div><h3>Follow the evidence</h3><p>Use the lab to inspect simulated outcomes, exceptions and costs.</p>
+<a href="modules/Start.html">Operations and 25 workflows</a><a href="modules/demonstrations/warehouse/replay.html">Fleet replay · 30 robots</a><a href="modules/demonstrations/assembly/comparison.html">Compare insertions</a><a href="modules/demonstrations/assembly/teach.html">Teach virtual waypoints</a></article>
+<article><div class="eyebrow">Tools</div><h3>Run a new simulation</h3><p>Choose a Python setup or explore the optional IBM Bob workspace.</p>
+<a href="Guide.html#install">Install and verify</a><a href="Guide.html#diagnostics">Five export diagnostics</a><a href="Guide.html#bob">IBM Bob modes and commands</a><a href="Guide.html#review">Release evidence and limits</a></article>
+</div></section>
+<aside><div><h3>For a shared classroom or lab</h3><p>Keep a clean copy of the entire extracted folder. Store exported work separately. Use the fictional examples and keep personal or restricted information out of your notes.</p></div><div><h3>Simulation only</h3><p>This independent alpha uses synthetic data. It does not authorize equipment use, fabrication, real work orders or production deployment.</p><a href="Guide.html#safety">Safety boundaries</a><a href="Guide.html#governance">Review procedures</a></div></aside>
+</main>
+<div class="wrap"><footer>RoboticsBob &nbsp; / &nbsp; Distribution 3.2 · Enterprise 3.1 · Engineering 3.0<nav aria-label="Project files"><a href="RELEASE-SHA256SUMS">File checksums</a><a href="modules/RoboticsBob/LICENSE">MIT license</a><a href="Guide.html#notice">Scope and credits</a></nav></footer></div>
+</body></html>

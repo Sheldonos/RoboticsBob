@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Warehouse dispatch study · RoboticsBob</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e40;--sea:#00665b;--mint:#86e6cf;--rule:#cbd6d4;--muted:#455c68;--gold:#a15418}
+body{background:#f9f8f3;color:var(--ink);margin:0;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px;font-weight:620;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #cb5a00;outline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1210px;margin:auto;padding:0 34px}
+.top,.brand,nav,footer,.hero,.controls,.line,.tools,.point,.definitions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top,.hero,.line,footer{justify-content:space-between}
+.top{padding-block:17px}
+.brand{gap:10px;font-size:22px;font-weight:750;letter-spacing:-.8px}
+.top a{font-size:14px;text-decoration:none;color:var(--ink)}
+.top a:hover{text-decoration:underline}
+header{color:white;background:#0e2c3c}
+.hero{padding-block:24px}
+.eyebrow{font:650 12px/1.45 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--mint)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(31px,4vw,48px);line-height:1.08;margin:8px 0 9px;letter-spacing:-.046em;font-weight:680}
+header p{color:#d6e4e7;max-width:64ch}
+.tools{gap:10px}
+button,select{font:600 15px/1.35 system-ui,sans-serif;color:var(--ink);background:white;padding:10px 13px;border:1px solid #859a9c;border-radius:6px;cursor:pointer;min-height:44px;max-width:100%}
+button:hover,select:hover{background:#eff7f4}
+button:disabled{opacity:.65;cursor:default}
+header button{background:none;border:1px solid #94aeb4;color:white}
+header button:hover{background:#254657}
+.primary{background:#8de8ce;color:#0b3140;border-color:#8de8ce}
+.primary:hover{background:#bcf9e6}
+.controls{margin-block:22px;align-items:end;gap:14px}
+label,.caption{display:block;font-size:14px;font-weight:650;color:var(--muted)}
+label select{display:block;width:100%;margin-top:5px}
+.metric{flex:1 1 260px;max-width:470px;min-width:0}
+.seed{min-width:114px}
+#scope{margin:0 0 11px auto;color:var(--sea);font:650 14px ui-monospace,monospace}
+.card{border-radius:10px;background:white;border:1px solid var(--rule);padding:21px 26px}
+h2{font-size:24px;font-weight:690;letter-spacing:-.7px;line-height:1.2}
+.sub{font-size:15px;color:var(--muted);margin-top:6px}
+.means{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid #d8e0df;padding:13px 0;margin:17px 0 7px}
+.means div+div{border-left:1px solid var(--rule);padding-left:26px}
+.means strong{display:block;font-size:clamp(24px,3.1vw,36px);font-weight:660;letter-spacing:-.035em;line-height:1.25;overflow-wrap:anywhere}
+.marker{display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--gold)}
+.round{border-radius:100%;background:var(--sea)}
+.means div:nth-child(2) strong{color:var(--sea)}
+svg#plot{display:block;width:100%;height:258px;touch-action:pan-y;cursor:crosshair}
+.point{font-size:14px;gap:12px;background:#edf5f2;border-radius:6px;padding:10px 14px}
+.point label,.point select{display:inline-block;width:auto;margin:0;vertical-align:middle;color:var(--ink)}
+.point select{min-height:37px;margin-left:6px;padding:6px 9px}
+#counts{margin-left:auto;color:var(--muted)}
+#reading{font-weight:620}
+summary{font-weight:620;color:var(--sea);padding-top:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+td,th{text-align:right;padding:6px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+tbody tr:hover{background:#edf5f2}
+caption{text-align:left;font-weight:600;padding-bottom:8px}
+.definitions{align-items:start;gap:26px;margin:26px 0 30px}
+.definitions article{flex:1 1 320px}
+h3{font-size:18px;letter-spacing:-.35px}
+.definitions p{font-size:15px;margin-top:7px;color:var(--muted)}
+.definitions button{font-size:14px;padding:1px 0;color:var(--sea);text-decoration:underline;text-underline-offset:4px;border:0;background:none;min-height:36px}
+footer{font-size:14px;gap:12px;padding-block:20px;border-top:1px solid var(--rule)}
+footer nav{gap:12px 18px}
+#problem{margin-block:20px;color:#963a00}
+@media(max-width:940px){.wrap{padding-inline:22px}.hero{gap:14px}.controls{gap:11px}#scope{margin:0 0 0 auto}.line{gap:8px}#counts{margin-left:0}.means div+div{padding-left:17px}.card{padding:18px}}
+@media(max-width:680px){
+.wrap{padding-inline:16px}.top{gap:10px;padding-block:13px}.hero{padding-block:19px}
+nav{gap:14px}.top a{font-size:13px}.controls{margin-block:15px;gap:10px}.metric{flex-basis:100%;max-width:none}.seed{min-width:84px;flex:1}#scope{flex-basis:100%;text-align:right}
+select,button{font-size:14px;padding:8px}.card{padding:14px}
+h2{font-size:21px}.means{gap:6px}.means div+div{padding-left:8px}.means strong{font-size:clamp(15px,4.55vw,25px)}
+.caption{font-size:12px;min-height:36px}.marker{margin-right:4px;width:8px;height:8px}svg#plot{height:222px}
+.point{display:block;font-size:13px}.point span{display:block;margin-top:6px}
+td,th{font-size:12px;padding:5px 2px}table{table-layout:fixed}table :is(td,th){overflow-wrap:anywhere}
+th:first-child{width:16%}.definitions{gap:14px;margin-block:18px}
+}
+@media screen and (max-width:370px){
+ .means{display:block}.means div,.means div+div{display:flex;align-items:center;gap:4px;justify-content:space-between;border:0;padding:2px}
+ .caption{min-height:auto}.means strong{font-size:18px}
+}
+@media print{
+@page{margin:11mm}
+body,header{background:white;color:black}.wrap{padding:0}.top{padding-block:0}.hero{padding:6pt 0}
+header p,.eyebrow{color:inherit}.controls,.top nav,.tools,summary,.point label,.definitions button,footer nav{display:none}
+h1{font-size:22pt}h2{font-size:16pt}.card{border:0;padding:0}.means{padding:3pt 0;margin:8pt 0}
+.means strong{font-size:18pt}svg#plot{height:210px}.marker{print-color-adjust:exact;-webkit-print-color-adjust:exact}.long{break-before:page}.long td,.long th{padding:4.5pt;font-size:11pt}figure,.means,article,tr{break-inside:avoid}
+#reading{display:none}.point{padding:0}details{display:block}.definitions{gap:8pt;margin:10pt 0}
+.definitions p,th,td,.sub,header p{font-size:10pt}th,td{padding:2pt}table{margin-top:6pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap top">
+<div class="brand"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#00665b"/><path d="M8 31h16m-10-1 1-8 8-11 8 7v5" stroke="#f9fff9" fill="none" stroke-width="3.5"/><g fill="#86e6cf" stroke="#00665b" stroke-width="1.5"><circle cx="15" cy="22" r="5"/><circle cx="23" cy="11" r="5"/></g></svg>RoboticsBob</div>
+<nav aria-label="Main"><a href="Start%20Here.html">Start here</a><a href="Workbook.html#warehouse">Workbook</a><a href="modules/demonstrations/warehouse/replay.html">Replay a shift</a></nav>
+</div>
+<header><div class="wrap hero">
+<div><div class="eyebrow">Research &nbsp; / &nbsp; Offline simulation</div>
+<h1>Warehouse dispatch study</h1>
+<p>Compare two ways to assign work to 30 robots. Each pair repeats the same 1,000 orders and disruptions across two eight-hour shifts.</p></div>
+<div class="tools"><button class="primary" id="download" disabled>Export selected CSV</button><button id="print" disabled>Print</button></div>
+</div></header>
+<main class="wrap">
+<p id="problem" role="alert">The interactive view needs JavaScript and the embedded benchmark. You can still read the <a href="modules/demonstrations/benchmark/paired.csv">original CSV</a>.</p>
+<div id="study" hidden>
+<div class="controls">
+<label class="metric">Measure<select id="metric"></select></label>
+<label class="seed">First seed<select id="first"></select></label>
+<label class="seed">Last seed<select id="last"></select></label>
+<button id="reset">All seeds</button>
+<span id="scope"></span>
+</div>
+<section class="card" aria-labelledby="title">
+<div aria-live="polite" aria-atomic="true">
+<h2 id="title"></h2>
+<p class="sub" id="explanation"></p>
+<div class="means">
+<div><span class="caption"><span class="marker"></span>Fixed mean</span><strong id="fixed"></strong></div>
+<div><span class="caption"><span class="marker round"></span>Adaptive mean</span><strong id="adaptive"></strong></div>
+<div><span class="caption">Mean change</span><strong id="delta"></strong></div>
+</div>
+</div>
+<figure>
+<svg id="plot" role="img" aria-labelledby="chartTitle chartDescription"></svg>
+<figcaption class="point">
+<label>Inspect seed<select id="inspect"></select></label>
+<span id="reading" aria-live="polite"></span>
+<span id="counts"></span>
+</figcaption>
+</figure>
+<details id="table"><summary>Show the selected pairs and exact values</summary>
+<table><caption id="caption"></caption>
+<thead><tr><th scope="col">Seed</th><th scope="col">Fixed</th><th scope="col">Adaptive</th><th scope="col">Change</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</details>
+</section>
+<div class="definitions">
+<article><h3>What changed?</h3><p id="trade"></p><button data-key="mean_recovery_s">Compare recovery times</button></article>
+<article><h3>What drives the cost?</h3><p id="cost"></p><button data-key="operating_cost_usd">Remove penalties</button></article>
+<article><h3>How to read the pairs</h3><p>Each seed identifies one order set. Fixed dispatch picks the nearest available robot. Adaptive dispatch also considers urgency and congestion. Change equals adaptive minus fixed. Each pair has equal weight.</p>
+<p>The chart uses the range of all 20 pairs for this measure. Filtering is exploratory. These simulations cannot predict a particular facility’s results.</p></article>
+</div>
+</div>
+<footer><span>RoboticsBob &nbsp; / &nbsp; Synthetic benchmark</span>
+<nav aria-label="Study sources"><a href="modules/demonstrations/benchmark/paired.csv" download>All pairs (CSV)</a><a href="modules/demonstrations/benchmark/shifts.json">Shift records</a><a href="modules/demonstrations/benchmark/summary.json">Summary</a><a href="modules/RoboticsBob/docs/warehouse.md">Method</a></nav>
+</footer>
+</main>
+<script id="source" type="text/plain">seed,tape_sha256,accepted,fixed_verified,fixed_completed,fixed_late_per_1000,fixed_missed_per_1000,fixed_p95_wait_s,fixed_throughput_per_hour,fixed_utilization_pct,fixed_mean_recovery_s,fixed_energy_kwh,fixed_cost_usd,fixed_operating_cost_usd,fixed_cost_per_completed_usd,fixed_cost_per_verified_usd,fixed_urgent_verified_by_cutoff,fixed_human_labor_s,fixed_damages,fixed_unresolved_stock,fixed_stock_variance_units,adaptive_verified,adaptive_completed,adaptive_late_per_1000,adaptive_missed_per_1000,adaptive_p95_wait_s,adaptive_throughput_per_hour,adaptive_utilization_pct,adaptive_mean_recovery_s,adaptive_energy_kwh,adaptive_cost_usd,adaptive_operating_cost_usd,adaptive_cost_per_completed_usd,adaptive_cost_per_verified_usd,adaptive_urgent_verified_by_cutoff,adaptive_human_labor_s,adaptive_damages,adaptive_unresolved_stock,adaptive_stock_variance_units,delta_verified,delta_completed,delta_late_per_1000,delta_missed_per_1000,delta_p95_wait_s,delta_throughput_per_hour,delta_utilization_pct,delta_mean_recovery_s,delta_energy_kwh,delta_cost_usd,delta_operating_cost_usd,delta_cost_per_completed_usd,delta_cost_per_verified_usd,delta_urgent_verified_by_cutoff,delta_human_labor_s,delta_damages,delta_unresolved_stock,delta_stock_variance_units
+1042,aaeafe389e1557a4dfda7222fbb3372999844fc8fd7988308f0c62bbbe75c20c,True,999,1000,126,127,2360,124.875,78.902,1210,55.98048,1753.46,793.46,1.75346,1.755215,1,450,1,0,0,999,1000,18,19,2030,124.875,67.186,1210,55.55068,943.39,793.39,0.94339,0.944334,82,450,1,0,0,0,0,-108,-108,-330,0.0,-11.716,0,-0.4298,-810.07,-0.07,-0.81007,-0.810881,81,0,0,0,0
+1043,fc1650c8fa7c365a45782b2f02ac5d6afd1cd08d1a8014bcce9efa4db455fb0a,True,999,1000,122,123,2370,124.875,77.54,1210,56.00455,1723.46,793.46,1.72346,1.725185,0,450,1,0,0,999,1000,23,24,1890,124.875,67.649,1210,55.59028,980.89,793.39,0.98089,0.981872,82,450,1,0,0,0,0,-99,-99,-480,0.0,-9.891,0,-0.41427,-742.57,-0.07,-0.74257,-0.743313,82,0,0,0,0
+1044,87d698b419e221ef20c880f2758d3c74fe34894ef2d9824577654ea5fe033680,True,998,1000,100,102,2020,124.75,76.634,1210,55.28853,1573.35,793.35,1.57335,1.576503,5,450,1,0,0,999,1000,26,27,1920,124.875,67.255,1210,54.85161,1003.28,793.28,1.00328,1.004284,78,450,1,0,0,1,0,-74,-75,-100,0.125,-9.379,0,-0.43692,-570.07,-0.07,-0.57007,-0.572219,73,0,0,0,0
+1045,a02ca054c6f0cf5837042f5ec3f7567afda43fb98ded68555bfccbae9156a04c,True,998,1000,129,131,2480,124.75,80.15,1210,55.80426,1790.93,793.43,1.79093,1.794519,0,450,1,0,0,999,1000,23,24,2150,124.875,67.114,1210,55.3562,980.86,793.36,0.98086,0.981842,78,450,1,0,0,1,0,-106,-107,-330,0.125,-13.036,0,-0.44806,-810.07,-0.07,-0.81007,-0.812677,78,0,0,0,0
+1046,b0cedd3a1b52a2ab15c90cb5215a2720057a0d0422fc8a291d72f89129f93e5b,True,996,998,106,110,2060,124.5,76.381,1210,56.33191,1648.51,793.51,1.651814,1.655131,1,450,1,0,0,996,997,26,30,2030,124.5,67.589,1210,55.5975,1048.4,793.4,1.051555,1.05261,77,450,1,0,0,0,-1,-80,-80,-30,0.0,-8.792,0,-0.73441,-600.11,-0.11,-0.600259,-0.602521,76,0,0,0,0
+1047,12f2ada1852931c39ba850a7ea6ceb774dac48010509506065e02b2be240acee,True,998,999,124,126,2500,124.75,79.475,1210,55.83691,1753.43,793.43,1.755185,1.756944,0,450,1,0,0,999,1000,23,24,1900,124.875,68.148,1210,55.14676,980.82,793.32,0.98082,0.981802,80,450,1,0,0,1,1,-101,-102,-600,0.125,-11.327,0,-0.69015,-772.61,-0.11,-0.774365,-0.775142,80,0,0,0,0
+1048,0740f739b952a5f0edd5aa0083fd33268e3f5eb0e99645d7099af7802b920c84,True,997,1000,119,122,2250,124.625,78.511,1210,56.42581,1731.03,793.53,1.73103,1.736239,5,450,1,0,0,999,1000,32,33,1870,124.875,67.503,1210,55.52245,1048.38,793.38,1.04838,1.049429,76,450,1,0,0,2,0,-87,-89,-380,0.25,-11.008,0,-0.90336,-682.65,-0.15,-0.68265,-0.68681,71,0,0,0,0
+1049,83ac8421b815d4157a234901167d5f7c31c2b292c517fdca51aab57660cd6640,True,999,1000,148,149,2460,124.875,82.416,1210,54.91061,1918.29,793.29,1.91829,1.92021,0,450,1,0,0,999,1000,21,22,1840,124.875,67.425,1210,55.1708,965.83,793.33,0.96583,0.966797,81,450,1,0,0,0,0,-127,-127,-620,0.0,-14.991,0,0.26019,-952.46,0.04,-0.95246,-0.953413,81,0,0,0,0
+1050,8b73f9e8b39016f61658a7901b79825f9dca8c5f084b0b4011142406b9acb103,True,997,998,123,126,2420,124.625,78.754,1210,56.35757,1761.02,793.52,1.764549,1.766319,0,450,1,0,0,997,998,24,27,1960,124.625,67.262,1210,55.31278,1018.35,793.35,1.020391,1.021414,79,450,1,0,0,0,0,-99,-99,-460,0.0,-11.492,0,-1.04479,-742.67,-0.17,-0.744158,-0.744905,79,0,0,0,0
+1051,46c00169f7cd43651d1fd124e0e9498a5cedfe85cddb88258f6348d25cb11cfa,True,999,1000,101,102,1930,124.875,76.362,1210,55.48002,1565.88,793.38,1.56588,1.567447,7,450,1,0,0,999,1000,22,23,1830,124.875,66.748,1210,54.60742,973.24,793.24,0.97324,0.974214,78,450,1,0,0,0,0,-79,-79,-100,0.0,-9.614,0,-0.8726,-592.64,-0.14,-0.59264,-0.593233,71,0,0,0,0
+1052,b96205af9139b78ad6655793e81b64214e112f4affdea1294a8a1dc5ef889a75,True,999,1000,100,101,2140,124.875,75.981,1210,56.40264,1558.52,793.52,1.55852,1.56008,4,450,1,0,0,999,1000,27,28,1980,124.875,66.771,1285.0,55.43129,1010.87,793.37,1.01087,1.011882,78,450,1,0,0,0,0,-73,-73,-160,0.0,-9.21,75.0,-0.97135,-547.65,-0.15,-0.54765,-0.548198,74,0,0,0,0
+1053,5031d2b46cf1d27d50c00fcb7194de0154ada3be33c556cf0f3fc5ed139442ef,True,999,1000,139,140,2700,124.875,81.034,1210,54.84988,1850.78,793.28,1.85078,1.852633,0,450,1,0,0,999,1000,26,27,1890,124.875,66.956,1210,54.95751,1003.29,793.29,1.00329,1.004294,80,450,1,0,0,0,0,-113,-113,-810,0.0,-14.078,0,0.10763,-847.49,0.01,-0.84749,-0.848339,80,0,0,0,0
+1054,1114a5cec408c2fffc37fa4d9e8adf26ad140cb8b122d50872995d545220cf79,True,998,999,134,136,2550,124.75,78.602,1210,56.35669,1828.52,793.52,1.83035,1.832184,0,450,1,0,0,999,1000,27,28,1970,124.875,67.373,1285.0,55.8192,1010.93,793.43,1.01093,1.011942,75,450,1,0,0,1,1,-107,-108,-580,0.125,-11.229,75.0,-0.53749,-817.59,-0.09,-0.81942,-0.820242,75,0,0,0,0
+1055,6b2c320e432704353960a7b9ffb941d37308c5d4f6bd360c7bdcc2e08c5bfbe3,True,997,999,97,100,1960,124.625,76.108,1210,55.75758,1565.92,793.42,1.567487,1.570632,7,450,1,0,0,999,1000,27,28,1900,124.875,66.67,1210,54.978,1010.8,793.3,1.0108,1.011812,78,450,1,0,0,2,1,-70,-72,-60,0.25,-9.438,0,-0.77958,-555.12,-0.12,-0.556687,-0.55882,71,0,0,0,0
+1056,edaa6e22839d2e819395186b9efa5d6b5cfd599629140ba13188010e0b770c26,True,998,999,111,113,2350,124.75,78.054,1210,55.90467,1655.94,793.44,1.657598,1.659259,0,450,1,0,0,999,1000,27,28,1890,124.875,67.143,1285.0,55.24155,1010.84,793.34,1.01084,1.011852,74,450,1,0,0,1,1,-84,-85,-460,0.125,-10.911,75.0,-0.66312,-645.1,-0.1,-0.646758,-0.647407,74,0,0,0,0
+1057,ea5fbc3762bd9ac6ed62dbf4087a37ff0e5b6819ef1cd58f1df0df25a84b6e5a,True,999,1000,108,109,2220,124.875,76.831,1210,56.05456,1618.47,793.47,1.61847,1.62009,1,450,1,0,0,999,1000,24,25,1710,124.875,67.51,1210,54.57008,988.23,793.23,0.98823,0.989219,78,450,1,0,0,0,0,-84,-84,-510,0.0,-9.321,0,-1.48448,-630.24,-0.24,-0.63024,-0.630871,77,0,0,0,0
+1058,d0a8089bc6d635a2adb4c2aa8f991cbd65357250a4cf17ca502ceead4700e76b,True,998,999,106,108,2380,124.75,76.666,1210,56.53111,1618.54,793.54,1.62016,1.621784,2,450,1,0,0,999,1000,28,29,1960,124.875,67.013,1210,55.14746,1018.32,793.32,1.01832,1.019339,80,450,1,0,0,1,1,-78,-79,-420,0.125,-9.653,0,-1.38365,-600.22,-0.22,-0.60184,-0.602445,78,0,0,0,0
+1059,04c09e0217edd3aed2c90a4d8feb338b4a390cd2ccf005fa8999257d46e48be8,True,998,999,151,153,2510,124.75,81.847,1210,54.66311,1955.75,793.25,1.957708,1.959669,0,450,1,0,0,999,1000,24,25,1750,124.875,67.026,1210,54.41613,988.21,793.21,0.98821,0.989199,76,450,1,0,0,1,1,-127,-128,-760,0.125,-14.821,0,-0.24698,-967.54,-0.04,-0.969498,-0.97047,76,0,0,0,0
+1060,88c7683efa36c617d614773519056f150c207db0346d91bf64973ea0af82b238,True,999,1000,124,125,2380,124.875,80.436,1210,55.36307,1738.36,793.36,1.73836,1.7401,4,450,1,0,0,999,1000,30,31,2070,124.875,66.393,1210,54.76782,1033.26,793.26,1.03326,1.034294,81,450,1,0,0,0,0,-94,-94,-310,0.0,-14.043,0,-0.59525,-705.1,-0.1,-0.7051,-0.705806,77,0,0,0,0
+1061,528548c28cee62702c9185ed24385cd54e5d8013a1e0b7193b88333010bf7d7b,True,999,1000,109,110,2010,124.875,79.502,1210,55.6718,1625.91,793.41,1.62591,1.627538,0,450,1,0,0,999,1000,18,19,1880,124.875,67.065,1210,54.66209,943.25,793.25,0.94325,0.944194,82,450,1,0,0,0,0,-91,-91,-130,0.0,-12.437,0,-1.00971,-682.66,-0.16,-0.68266,-0.683344,82,0,0,0,0</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const measures = {
+ missed_per_1000:['Late or unverified per 1,000','Count confirmations after cutoff plus all unverified orders, out of 1,000 released in each shift.'],
+ late_per_1000:['Late confirmations per 1,000','Count only confirmations after cutoff, out of all 1,000 orders. Unverified orders are excluded from the numerator.'],
+ mean_recovery_s:['Mean recovery time (seconds)','Each shift averages time to resolve incidents. The unresolved damage hold stays outside that average.'],
+ cost_usd:['Cost with penalties (USD)','Per shift, including fleet time, electricity, simulated operator labor and assumed penalties.'],
+ operating_cost_usd:['Cost before penalties (USD)','Per shift, including fleet time, electricity and simulated operator labor.'],
+ cost_per_verified_usd:['Cost per confirmed order (USD)','Total cost with penalties divided by confirmations in that shift. The mean weights each shift equally.',6],
+ cost_per_completed_usd:['Cost per delivery (USD)','Total cost with penalties divided by deliveries, including those still awaiting confirmation.',6],
+ p95_wait_s:['95th percentile wait (seconds)','The 95th percentile of time from release to first assignment. Orders still waiting at shift end use elapsed wait.'],
+ verified:['Confirmed orders','Orders accepted by the simulated warehouse management system out of 1,000 released per shift.'],
+ completed:['Deliveries','Orders reaching the dock out of 1,000 released per shift. A delivery can still lack confirmation.'],
+ urgent_verified_by_cutoff:['Urgent orders confirmed on time','Count of urgent orders confirmed before or at their deadline in each shift.'],
+ throughput_per_hour:['Confirmed orders per hour','Each shift’s confirmation count divided by eight hours.',3],
+ utilization_pct:['Fleet utilization (%)','Assigned robot time including waits divided by connected fleet time. Change is in percentage points.',3],
+ energy_kwh:['Fleet energy (kWh)','Energy used by the 30 simulated robots during the eight-hour shift.',4],
+ human_labor_s:['Operator time (seconds)','Total modeled operator time per shift. Incident responses follow fixed assumptions.'],
+ damages:['Damaged packages','Damaged packages per shift. The simulation deliberately includes a damaged item.'],
+ unresolved_stock:['Unresolved stock (units)','Inventory discrepancies still unresolved at shift end.'],
+ stock_variance_units:['Stock variance (units)','Difference between recorded stock and simulated physical stock at shift end.']
+};
+const [header,...lines] = el('source').textContent.trim().split(/\r?\n/);
+const keys = header.split(',');
+const records = lines.map(line=>{
+ const fields = line.split(',');
+ if(fields.length!==keys.length) throw Error('Invalid row');
+ return {line,...Object.fromEntries(keys.map((k,i)=>[k,fields[i]]))};
+});
+if(records.length!==20 || records.some((r,i)=>Number(r.seed)!==1042+i ||
+ Object.keys(measures).some(m=>!(Math.abs(Number(r['adaptive_'+m])-Number(r['fixed_'+m])-Number(r['delta_'+m]))<1e-7))))
+ throw Error('Unexpected benchmark data');
+const select = (id,list) => el(id).replaceChildren(...list.map(([value,label])=>new Option(label,value)));
+const seeds = list => list.map(r=>[r.seed,r.seed]);
+select('metric',Object.entries(measures).map(([value,[label]])=>[value,label]));
+for(const id of ['first','last']) select(id,seeds(records));
+let subset, metric, opened, printing=false;
+const value = (r,group,name=metric) => Number(r[group+'_'+name]);
+const avg = (group,name=metric)=>subset.reduce((total,r)=>total+value(r,group,name),0)/subset.length;
+const num = (n,places=2)=>n.toLocaleString('en-US',{minimumFractionDigits:places,maximumFractionDigits:places});
+const change = (n,digits=2)=>(n>0?'+':'')+num(n,digits);
+function inspect(){
+ const row = subset.find(r=>r.seed===el('inspect').value);
+ const d = row['delta_'+metric];
+ el('reading').textContent='Fixed '+row['fixed_'+metric]+'  ·  Adaptive '+row['adaptive_'+metric]+'  ·  Change '+(Number(d)>0?'+':'')+d;
+ for (const bar of el('plot').querySelectorAll('[data-seed]'))
+  bar.setAttribute('fill',bar.dataset.seed===row.seed?'#e2f3ed':'transparent');
+}
+function plot(printing=false){
+ const chart=el('plot'), width=printing?705:chart.clientWidth, height=printing?210:chart.clientHeight;
+ chart.setAttribute('viewBox','0 0 '+width+' '+height);
+ if(!width || !height) return;
+ chart.replaceChildren();
+ const make=(tag,attrs={},text='')=>{
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+  node.textContent=text;chart.append(node);return node;
+ };
+ make('title',{id:'chartTitle'},measures[metric][0]+' by seed');
+ make('desc',{id:'chartDescription'},'Squares mark fixed dispatch, circles mark adaptive. '+el('counts').textContent+'. Use Inspect seed or the table for exact values.');
+ const all=records.flatMap(r=>[value(r,'fixed'),value(r,'adaptive')]);
+ const lo=Math.min(...all), hi=Math.max(...all);
+ const rough=(hi-lo || 2)/4, unit=10**Math.floor(Math.log10(rough));
+ const step=[1,2,2.5,5,10].map(n=>n*unit).find(n=>n>=rough);
+ const base=Math.max(0,Math.floor(lo/step)*step-(lo===hi?1:0));
+ const ticks=Math.max(2,Math.ceil((hi-base)/step));
+ const precision=Math.max(0,-Math.floor(Math.log10(step))+(step/unit===2.5?1:0));
+ const left=Math.max(44,num(base+step*ticks,precision).length*7.5+13), bottom=height-31, top=13;
+ const span=(width-left-5)/subset.length, y=n=>bottom-(n-base)*(bottom-top)/(ticks*step);
+ const label=(x,y,text,anchor='end')=>make('text',{x,y,'font-size':12,fill:'#455c68','text-anchor':anchor},text);
+ subset.forEach((r,i)=>make('rect',{'data-seed':r.seed,x:left+i*span,y:2,width:span,height:height-3,rx:4}));
+ for(let i=0;i<=ticks;i++){
+  const n=base+i*step,pos=y(n);
+  make('line',{x1:left,x2:width-5,y1:pos,y2:pos,stroke:'#d4dfda'});
+  label(left-9,pos+4,num(n,precision));
+ }
+ const stride=Math.max(1,Math.ceil(40/span)), rad=Math.min(5,span*.32);
+ subset.forEach((row,i)=>{
+  const x=left+(i+.5)*span,a=y(value(row,'fixed')),b=y(value(row,'adaptive'));
+  make('line',{x1:x,x2:x,y1:a,y2:b,stroke:'#839b9f','stroke-width':2.4});
+  make('rect',{x:x-rad,y:a-rad,width:rad*2,height:rad*2,rx:1,fill:'#a15418'});
+  make('circle',{cx:x,cy:b,r:Math.abs(a-b)<rad?rad*.56:rad,stroke:'#fff','stroke-width':1,fill:'#00665b'});
+  if(i%stride===0) label(Math.max(left+3,Math.min(x,width-17)),height-9,row.seed,'middle');
+ });
+ if(span>26)label(left-9,height-9,'Seed');
+ chart.onpointerdown=e=>{
+  const i=Math.floor((e.clientX-chart.getBoundingClientRect().left-left)/span);
+  if(subset[i]){el('inspect').value=subset[i].seed;inspect()}
+ };
+ inspect();
+}
+function render(){
+ metric=el('metric').value;
+ const from=Number(el('first').value), to=Number(el('last').value);
+ subset=records.filter(r=>+r.seed>=from && +r.seed<=to);
+ const [name,definition,digits=2]=measures[metric], n=subset.length;
+ el('title').textContent=name;
+ el('explanation').textContent=definition;
+ el('scope').textContent=n+' of 20 pairs';
+ el('table').classList.toggle('long',n>11);
+ for(const key of ['fixed','adaptive'])el(key).textContent=num(avg(key),digits);
+ el('delta').textContent=change(avg('delta'),digits);
+ const count=(key,sign)=>subset.filter(r=>Math.sign(value(r,'delta',key))===sign).length;
+ el('counts').textContent='Adaptive was lower in '+count(metric,-1)+', tied in '+count(metric,0)+' and higher in '+count(metric,1)+'.';
+ const previous=el('inspect').value;
+ select('inspect',seeds(subset));
+ if(subset.some(r=>r.seed===previous))el('inspect').value=previous;
+ el('caption').textContent=name+' · '+(n===1?'Seed '+from:'Seeds '+from+'–'+to)+' · Adaptive minus fixed';
+ el('rows').replaceChildren(...subset.map(row=>{
+  const tr=document.createElement('tr');
+  for(const key of ['seed','fixed_'+metric,'adaptive_'+metric,'delta_'+metric]){
+   const cell=document.createElement(key==='seed'?'th':'td');
+   if(key==='seed')cell.scope='row';
+   cell.textContent=row[key];tr.append(cell);
+  }
+  return tr;
+ }));
+ el('trade').textContent='Adaptive dispatch reduced late or unverified orders in '+count('missed_per_1000',-1)+' of '+n+' selected '+(n===1?'pair':'pairs')+'. Recovery took longer in '+count('mean_recovery_s',1)+' of '+n+'. Energy use rose in '+count('energy_kwh',1)+' of '+n+'.';
+ el('cost').textContent='The model charges $7.50 per late confirmation and $15 per unverified order. Mean cost change per selected shift is '+change(avg('delta','cost_usd'))+' USD with penalties and '+change(avg('delta','operating_cost_usd'))+' USD before penalties.';
+ plot();
+}
+function reset(){el('first').selectedIndex=0;el('last').selectedIndex=records.length-1;render()}
+el('first').onchange=()=>{if(+el('last').value < +el('first').value)el('last').value=el('first').value;render()};
+el('last').onchange=()=>{if(+el('first').value > +el('last').value)el('first').value=el('last').value;render()};
+el('metric').onchange=render;
+el('inspect').onchange=inspect;
+el('reset').onclick=reset;
+for(const b of document.querySelectorAll('[data-key]')) b.onclick=()=>{
+ el('metric').value=b.dataset.key;render();el('metric').focus();el('metric').scrollIntoView({block:'center'});
+};
+el('download').onclick=()=>{
+ const link=document.createElement('a');
+ link.download='RoboticsBob-pairs-'+subset[0].seed+'-'+subset[subset.length-1].seed+'.csv';
+ link.href=URL.createObjectURL(new Blob([[header,...subset.map(r=>r.line),''].join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+el('print').onclick=()=>window.print();
+window.onbeforeprint=()=>{printing=true;opened=el('table').open;el('table').open=true;el('table').before(document.querySelector('.definitions'));plot(true)};
+window.onafterprint=()=>{printing=false;el('table').open=opened;document.querySelector('.card').after(document.querySelector('.definitions'));plot()};
+el('study').hidden=false;
+reset();
+el('download').disabled=el('print').disabled=false;
+el('problem').hidden=true;
+new ResizeObserver(()=>plot(printing)).observe(el('plot'));
+</script>
+</body>
+</html>

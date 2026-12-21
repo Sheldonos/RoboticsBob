@@ -4,28 +4,28 @@ An inspection is useful only if someone can establish which asset was repaired, 
 
 ## Run or inspect
 
-Open `Start.html` in the full extracted bundle. No account or installation is needed for playback. Use the **Engineering desk** link for the design, mechanical drawing, controls, training and fault replays. In IBM Bob, open the extracted **roboticsbob** directory with its hidden .bob folder. Keep environments, private inputs and output directories outside it. Use [installation instructions](quickstart.md) for CPython 3.12 on macOS arm64.
+Open `modules/Start.html` from the full extracted bundle. No account or installation is needed for playback. Use the **Engineering desk** link for the design, mechanical drawing, controls, training and fault replays. In IBM Bob, open the extracted **modules/RoboticsBob** directory with its hidden .bob folder. Keep environments, private inputs and output directories outside it. Use [installation instructions](quickstart.md) for CPython 3.12 on macOS arm64.
 
-From the extracted source folder with the project environment active, run the following. Use fresh destination names. The program refuses overwrites and retains partial runs for diagnosis. A missing manifest means the run did not finish.
+From `bob-for-robotics/modules/RoboticsBob` with the project environment active, run the following. Use fresh destination names outside the entire package. The program refuses overwrites and retains partial runs for diagnosis. A missing manifest means the run did not finish.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-python -B -m enterprise demo ../flight --seed 42 --benchmark
-python -B -m enterprise verify ../flight
-python -B tools/check.py ../regression
+python -B -m enterprise demo ../../../flight --seed 42 --benchmark
+python -B -m enterprise verify ../../../flight
+python -B tools/check.py ../../../regression
 ```
 
-Open `../flight/index.html`. Save the printed revision independently. Use `verify ../flight --revision DIGEST` with that 64-character SHA-256 value to check a copy. The packaged run lives at `../demonstrations`. Its recorded revision is in `../evidence/enterprise/receipt.json`. A consistency result only concerns the artifact. **Production release stays on hold.** In the complete bundle the evidence directory is a sibling of the source folder. Source-only users generate their own evidence.
+Open `../../../flight/index.html`. Save the printed revision independently. Use `verify ../../../flight --revision DIGEST` with that 64-character SHA-256 value to check a copy. The packaged run lives at `../demonstrations`. Its recorded revision is in `../evidence/enterprise/receipt.json`. A consistency result only concerns the artifact. **Production release stays on hold.** In the complete bundle the evidence directory is a sibling of the source folder. Source-only users generate their own evidence.
 
 | IBM Bob command | Direct CLI after `python -B -m enterprise` | Inspect |
 |---|---|---|
-| `/roboticsbob-enterprise` | `demo ../RB-enterprise --benchmark` | Full dashboard, 20 paired shifts on seeds 1042–1061 and 225 contract checks |
-| `/roboticsbob-maintenance` | `maintenance ../RB-maintenance` | [Inspection guide](maintenance.md), records, REST exchanges, 100 scenarios and detector holdout |
-| `/roboticsbob-warehouse` | `warehouse ../RB-warehouse` | [Dispatch guide](warehouse.md), warehouse/replay.html, orders, stock, fleet and incidents |
-| `/roboticsbob-assembly` | `assembly ../RB-assembly` | [Teaching guide](assembly.md), assembly/teach.html, grasp replay and comparison.html |
-| `/roboticsbob-outcomes` | `verify ../RB-enterprise` | File inventory, source, replay, independent counts, issue list and review revision |
-| Local operator | `catalog ../cases` or `case inv` | Full workflow matrix and test decisions or the proposed primary and failover assignments |
-| Local operator | `benchmark ../paired` | 20 paired shifts starting 1,000 above the CLI seed |
+| `/roboticsbob-enterprise` | `demo ../../../RB-enterprise --benchmark` | Full dashboard, 20 paired shifts on seeds 1042–1061 and 225 contract checks |
+| `/roboticsbob-maintenance` | `maintenance ../../../RB-maintenance` | [Inspection guide](maintenance.md), records, REST exchanges, 100 scenarios and detector holdout |
+| `/roboticsbob-warehouse` | `warehouse ../../../RB-warehouse` | [Dispatch guide](warehouse.md), warehouse/replay.html, orders, stock, fleet and incidents |
+| `/roboticsbob-assembly` | `assembly ../../../RB-assembly` | [Teaching guide](assembly.md), assembly/teach.html, grasp replay and comparison.html |
+| `/roboticsbob-outcomes` | `verify ../../../RB-enterprise` | File inventory, source, replay, independent counts, issue list and review revision |
+| Local operator | `catalog ../../../cases` or `case inv` | Full workflow matrix and test decisions or the proposed primary and failover assignments |
+| Local operator | `benchmark ../../../paired` | 20 paired shifts starting 1,000 above the CLI seed |
 | Local operator | `roi --reviews 1200 --minutes 6 --wage 45 --realization 0.5 --support 18000 --setup 36000` | Incremental cash example in USD |
 
 All three workflow commands use seed 42 by default. The combined runner uses the same entry points. Without `--benchmark` the dashboard shows one paired warehouse shift. A full replay takes wall time separate from the simulated shift length. The optional calibration CSV, virtual operator recording and review API are described in their respective guides. The [OpenShift Job](openshift.md) is a local template awaiting build, admission and network testing.

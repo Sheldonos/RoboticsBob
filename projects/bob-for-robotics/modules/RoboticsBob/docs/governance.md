@@ -9,7 +9,7 @@ The planning layer consumes a constrained record. Only authorized roles can requ
 For an independent review of an already generated simulation, provide two offline Ed25519 signatures. Stage trusted public keys from a separate administrative channel. A trust file beside an untrusted report is insufficient. The verifier checks role, distinct identities and keys, nonces, order, current time, maximum one-hour lifetime, scope and exact manifest revision.
 
 ```sh
-python -B -m enterprise review ../flight --trust ../approved/identities.json --receipt ../approved/review.json --revision DIGEST
+python -B -m enterprise review ../../../flight --trust ../../../approved/identities.json --receipt ../../../approved/review.json --revision DIGEST
 ```
 
 - Trust is an array of objects with `name`, `role` (verifier or approver) and `public_hex` (lowercase Ed25519 raw public key hex).
@@ -22,8 +22,8 @@ python -B -m enterprise review ../flight --trust ../approved/identities.json --r
 The [OpenAPI 3 contract](../enterprise/orchestrate.openapi.json) describes three fixed GET operations for summarized maintenance, warehouse and assembly results. Each returns the digest, simulation flag, counts, costs and open issues. It accepts no file path, query, callback or command. The [IBM ADK tool and connection concepts](https://developer.watson-orchestrate.ibm.com/getting_started/concepts) describe using individual operations as tools and handling credentials separately. The tenant import, routing, credentials, permissions and tool invocation remain untested.
 
 ```sh
-python -B tools/check_review.py ../flight --revision DIGEST
-python -B -m enterprise serve ../flight --revision DIGEST --token-file ../private/review-token
+python -B tools/check_review.py ../../../flight --revision DIGEST
+python -B -m enterprise serve ../../../flight --revision DIGEST --token-file ../../../private/review-token
 ```
 
 The first command runs 12 HTTP checks using a local socket pair, without listening. The optional second starts a single-user loopback listener on 127.0.0.1 port 8765. Provision a random token of at least 32 bytes encoded as URL-safe characters in a separate owner-only 0400 or 0600 regular file with one link. Send a single Authorization bearer header. Do not put the token in a command line, URI, repository, event or log. Stop with Ctrl-C and rotate the token on any suspected exposure. The server reads a pinned snapshot once. Stop and restart with a new reviewed digest for each release.

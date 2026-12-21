@@ -5,7 +5,7 @@ This optional lab maps a synthetic room from 45 lidar scans, estimates a survey 
 From the RoboticsBob project root, use Python 3.12 and a fresh output directory.
 
 ```sh
-python -B -m rb.navigation ../aisle-lab
+python -B -m rb.navigation ../../../aisle-lab
 python -B -m unittest discover -s rb_tests -p 'test_navigation.py' -v
 ```
 

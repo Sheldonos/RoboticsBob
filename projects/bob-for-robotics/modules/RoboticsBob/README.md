@@ -2,18 +2,18 @@
 
 RoboticsBob connects robot design and simulation with maintenance, fleet operations and evidence of business outcomes. **Offline enterprise alpha. Physical operation and production deployment remain on hold.**
 
-**[Download the complete RoboticsBob project](https://github.com/Sheldonos/ibm-bob-assets/raw/refs/heads/roboticsbob-v3.1.0-alpha.1/downloads/bob-for-robotics.zip)** · [Release checksums](https://github.com/Sheldonos/ibm-bob-assets/blob/roboticsbob-v3.1.0-alpha.1/SHA256SUMS)
+**[Download the complete RoboticsBob project](https://github.com/Sheldonos/RoboticsBob/releases/download/v3.2.0-alpha.1/bob-for-robotics.zip)** · [Release checksums](https://github.com/Sheldonos/RoboticsBob/releases/download/v3.2.0-alpha.1/SHA256SUMS)
 
-Extract the ZIP and open `modules/Start.html` for the interactive lab. Open the `modules/RoboticsBob` folder itself in IBM Bob to use the RoboticsBob mode, 24 skills and 17 commands. Keep the hidden `.bob` directory. The outer project retains the analyst and reviewer exercises for tracking an occluded object. This independently maintained package has no IBM product certification.
+Distribution 3.2.0-alpha.1 includes this 3.1 simulation module. Extract the ZIP and open `Start Here.html` at the top level for the workbook, enterprise lab and on-premises setup. Open the `modules/RoboticsBob` folder itself in IBM Bob to use the RoboticsBob mode, 24 skills and 17 commands. Keep the hidden `.bob` directory. The outer project retains the analyst and reviewer exercises for tracking an occluded object. This independently maintained package has no IBM product certification.
 
 Start with the [enterprise guide](docs/enterprise.md). Review the [audit and release gates](docs/enterprise-readiness.md), [capability registry](registry/enterprise.json), [25 workflows](enterprise/opportunities.json), [security](docs/governance.md) and [MIT license scope](NOTICE.md). From a verified Python environment, run the following to generate a separate report.
 
 ```sh
-python -B -m enterprise demo ../operations --benchmark
-python -B -m enterprise verify ../operations
+python -B -m enterprise demo ../../../operations --benchmark
+python -B -m enterprise verify ../../../operations
 ```
 
-Open `../operations/index.html`. The offline tour includes [maintenance](docs/maintenance.md), [warehouse dispatch](docs/warehouse.md), [learning](docs/assembly.md), opportunity scoring, cash assumptions and evidence review. Keep the source directory separate from run outputs.
+Open `../../../operations/index.html`. The offline tour includes [maintenance](docs/maintenance.md), [warehouse dispatch](docs/warehouse.md), [learning](docs/assembly.md), opportunity scoring, cash assumptions and evidence review. Keep the source directory separate from run outputs.
 
 ## Engineering core 3.0.0-alpha.1
 
@@ -26,11 +26,11 @@ In IBM Bob, open this extracted folder with its hidden .bob directory. Select Ro
 After installing the project environment, this fixed demonstration runs without an account, hardware, GPU or simulator service.
 
 ```sh
-python -B -m rb demo ../PicoSCARA-demo
-python -B -m rb verify ../PicoSCARA-demo
+python -B -m rb demo ../../../PicoSCARA-demo
+python -B -m rb verify ../../../PicoSCARA-demo
 ```
 
-Open `../PicoSCARA-demo/operation/replay.html` in a browser. Inspect `analysis/comparison.json` and `qualification/acceptance.json` before relying on the run. Measurements and labels are simulated. The demo never invokes a plant controller, slicer, printer or board uploader.
+Open `../../../PicoSCARA-demo/operation/replay.html` in a browser. Inspect `analysis/comparison.json` and `qualification/acceptance.json` before relying on the run. Measurements and labels are simulated. The demo never invokes a plant controller, slicer, printer or board uploader.
 
 ## How to use the results
 
@@ -63,6 +63,6 @@ The direct adapters support Tripo v3 balance and existing-job reads, Onshape doc
 
 ## Describe what you want the robot to do
 
-Ask Bob to reconstruct a workshop from phone footage, make a printable wrist-camera bracket, or investigate a gripper that keeps dropping a part. Bob finds the applicable workflow and reads the relevant upstream material when needed. Each route includes a first action, required inputs and a measurable result. The checkout stays small and the local selection works offline.
+Ask Bob to reconstruct a workshop from phone footage, make a printable wrist-camera bracket, or investigate a gripper that keeps dropping a part. Bob can select a workflow locally. Keep external lookups disabled on isolated networks. Each route includes a first action, required inputs and a measurable result. The checkout stays small and the local selection works offline.
 
 To inspect the same route from a terminal, run `python3 robotics.py task "Teach the arm by showing it how to sort parts"`. Use `--load` to read a digest-checked public reference or `--checkout DIR` to inspect it in an existing upstream checkout. The reBot route also extracts the actual joint names and limits from the reviewed URDF. Selecting a route does not install dependencies. The [task skill](.bob/skills/robotics-task/SKILL.md) covers compound goals, existing pins and evidence.

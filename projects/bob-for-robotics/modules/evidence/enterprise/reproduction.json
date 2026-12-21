@@ -1,5 +1,5 @@
 {
-  "scope": "RoboticsBob 3.1 enterprise alpha, macOS arm64, CPython 3.12.13. The original simulation evidence is preserved. Source checks, trial plan and regression results cover the IBM Bob Assets edition with native onboarding and governance.",
+  "scope": "RoboticsBob distribution 3.2.0-alpha.1, macOS arm64 and CPython 3.12.13. Native tests, evaluation checks, source inventory and trial plan refreshed. Original 3.1 enterprise simulation, timings, client discovery, HTTP, template and browser records preserved.",
   "source_files_verified": 258,
   "tests_passed": 234,
   "suites": {
@@ -63,5 +63,6 @@
   "production_authorized": false,
   "original_alpha_source_zip_sha256": "988379b395a6bf01f3a1a5d8b3d75f628f937fc2921c07a8c1c3eba7324cbc35",
   "original_alpha_archives_identical": true,
-  "native_source_manifest_sha256": "7d6888828e8aff6c2620136f74ce3176ea7036c19bd7d274b91951d56029eae2"
+  "native_source_manifest_sha256": "0bc45b0b80e94d3aff0ed7289c6e0edfc5ddd52a6ef61a141d6f88a31ccb1490",
+  "prior_3_1_native_source_manifest_sha256": "7d6888828e8aff6c2620136f74ce3176ea7036c19bd7d274b91951d56029eae2"
 }

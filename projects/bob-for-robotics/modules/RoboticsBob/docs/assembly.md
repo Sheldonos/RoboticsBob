@@ -7,7 +7,7 @@ This experiment asks whether a two-joint waypoint policy trained on square carri
 From the source root with the project environment active, choose a new local output directory.
 
 ```sh
-python -B -m enterprise.assembly ../kit-run --seed 42
+python -B -m enterprise.assembly ../../../kit-run --seed 42
 python -B -m unittest discover -s enterprise_tests -p test_assembly.py -v
 ```
 
@@ -30,8 +30,8 @@ Open the local HTML files in the resulting directory. No local server or network
 3. Run a separate evaluation. Either optional flag can be omitted. The default analytic waypoint set is always retained, and a supplied correction set replaces the synthetic calibration labels.
 
 ```sh
-python -B -m enterprise.assembly ../kit-taught --seed 42 \
-  --operator-csv ../waypoints.csv --corrections-path ../corrections.json
+python -B -m enterprise.assembly ../../../kit-taught --seed 42 \
+  --operator-csv ../../../waypoints.csv --corrections-path ../../../corrections.json
 ```
 
 The CSV accepts the header `stage,x_m,y_m,shoulder_rad,elbow_rad` and one pick or place observation per row. The [original teaching contract](learning.md) defines the working regions. At most 704 extra examples fit the 1,024-row training limit. A label must agree with its target to within 0.5 mm. The JSON file must contain 8–128 objects with only the fields `raw_m` (two measured coordinates), `corrected_rad` (two joint angles) and `source` set to `operator`. Keep the provenance and review record separately. The source field is self-declared. The automated tests use fabricated examples. No operator identity or human performance is inferred.

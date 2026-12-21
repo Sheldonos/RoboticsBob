@@ -1,0 +1,11 @@
+# Rebuild the distribution
+
+Use a clean Git checkout and CPython 3.12. Run `python3.12 -I -B tools/package.py` from the repository root to check the committed files, ZIP and both checksum formats. The build uses fixed timestamps and file modes. Different compression libraries may change the ZIP bytes. A working checkout must preserve line endings.
+
+For an updated release, review every change and the inventory first. Stage only the intended new Git paths. Never include user records or a virtual environment. The builder reads the working files under `projects/bob-for-robotics` and rejects files outside the Git path list. It does not perform a secret or license review.
+
+1. Update the version and metadata. If module content changed, refresh the native inventory, run the native tests from the module and refresh its evidence and trial plan. Runtime changes also require new simulation records. Check [development notes](../projects/bob-for-robotics/modules/RoboticsBob/docs/developer.md).
+2. If the dependency set changed, run `python3.12 tools/dependencies.py MAC_WHEELS WIN_OPS LINUX_X64_OPS LINUX_ARM_OPS` with approved flat wheel directories. The first contains the full pinned set. The other three contain the three-package operations subset per target. Review the resulting hashes and inventory.
+3. If the handbook sources changed, regenerate `Guide.html` with `node tools/handbook.mjs /path/to/marked/lib/marked.esm.js`. Use Marked 17.0.5 in a separate build environment. The generated handbook and all browser views are bundled and need no external runtime library. Check workbook and study data against the reference records after changing any inputs.
+4. From the repository root run `python3.12 -I -B tools/package.py --build` then repeat without `--build`. Verify `SHA256SUMS` from the root, or `downloads/SHA256SUMS` from inside the download directory. The latter file is the release asset.
+5. Extract the project ZIP twice in fresh, private locations. Follow [the release checks](../projects/bob-for-robotics/RELEASE.md) and [workstation acceptance](../projects/bob-for-robotics/onprem/README.md). Exercise every published browser entry offline. Test the ZIP downloaded from the final release against the independently recorded checksum.

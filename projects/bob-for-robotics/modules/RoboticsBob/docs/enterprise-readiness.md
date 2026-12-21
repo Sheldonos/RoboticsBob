@@ -8,7 +8,7 @@ Before extension, all 168 source inventory entries matched. Both saved engineeri
 
 | Starting capability | Classification and scope | Change in this release |
 |---|---|---|
-| Local diagnostic CLI, five ROS export analyses, MCP transports and task resolver | Implemented and tested on local inputs | Preserved all five routes, 21 original skills and 12 prior Bob commands. Added two skills and five commands. |
+| Local diagnostic CLI, five ROS export analyses, MCP transports and task resolver | Implemented and tested on local inputs | Preserved all five routes, 21 original skills and 12 prior Bob commands. The current module includes 24 skills and 17 commands. |
 | Requirements, mechanical exports, parts lists, mock controls and monitor | Tested digital artifacts, partially implemented fabrication process | Prior arm and alternate geometry retained. Physical construction and calibration remain untested. |
 | Contact simulation, synthetic vision, teaching, waypoint training, ONNX, staged simulation deployment, rollback and fault replay | Simulation-only with tested digital lifecycle | Reused for shifted scenes, operator lesson input, retention checks and assembly. |
 | Signed capture validation and hardware discovery | Tested file interface, partially implemented field connection | Existing signed gateway comparison remains available. No trusted hardware capture or motor controller supplied. |

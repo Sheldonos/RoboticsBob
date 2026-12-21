@@ -1,0 +1,5 @@
+# Preserve exact bytes for the cross-platform inventory, including recorded CSVs.
+projects/bob-for-robotics/** -text
+downloads/*.zip binary
+*.png binary
+*.csv whitespace=cr-at-eol

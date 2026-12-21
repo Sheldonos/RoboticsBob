@@ -9,11 +9,11 @@ This is an executable, disconnected simulation. The readings, roster, clock, app
 Use the project Python environment and a fresh output directory. The scenario runs in virtual time.
 
 ```sh
-python -B -m enterprise maintenance ../maintenance-run --seed 42
+python -B -m enterprise maintenance ../../../maintenance-run --seed 42
 python -B -m unittest discover -s enterprise_tests -p 'test_maint*.py' -v
 ```
 
-The command creates a verified run. Open `../maintenance-run/maintenance/summary.json` to inspect the scenario. Reusing a populated directory fails to preserve evidence. The scenario seed changes sensor noise. The detector and 100 stress cases have separate, fixed seeds.
+The command creates a verified run. Open `../../../maintenance-run/maintenance/summary.json` to inspect the scenario. Reusing a populated directory fails to preserve evidence. The scenario seed changes sensor noise. The detector and 100 stress cases have separate, fixed seeds.
 
 ## Three-minute walkthrough
 
@@ -90,10 +90,10 @@ Validate asset mappings, field lengths, mandatory attributes, resource IDs, rows
 Run the local scorer separately from the demonstration in a directory with access to a de-identified CSV.
 
 ```sh
-python -B -m enterprise.maintenance_replay ../private.csv
+python -B -m enterprise.maintenance_replay ../../../private.csv
 ```
 
-The Python entry point is `enterprise.maintenance_replay.evaluate(Path("../private.csv"))`. It prints or returns aggregate metrics, file and model digests. It never trains, recalibrates, contacts a service, creates work orders or writes a copy of the input. Keep the results local if the counts or file digest are sensitive.
+The Python entry point is `enterprise.maintenance_replay.evaluate(Path("../../../private.csv"))`. It prints or returns aggregate metrics, file and model digests. It never trains, recalibrates, contacts a service, creates work orders or writes a copy of the input. Keep the results local if the counts or file digest are sensitive.
 
 Use this exact UTF-8 header and column order. The two rows below are synthetic format examples.
 

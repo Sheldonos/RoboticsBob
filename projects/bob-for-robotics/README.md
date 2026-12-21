@@ -1,14 +1,20 @@
-# RoboticsBob 3.1 enterprise alpha
+# RoboticsBob 3.2.0-alpha.1
 
-Open **[the interactive enterprise lab](modules/Start.html)** in a browser after extracting the ZIP. The six views cover maintenance, fleet dispatch, robotic assembly, opportunities, economics and audit evidence. No installation is required for playback. Use the [engineering desk](modules/Engineering.html) to inspect both arm designs and replay faults.
+Open **[Start Here.html](Start%20Here.html)** in your browser after extracting the entire ZIP. Keep both hidden `.bob` directories. Use the saved cases without installing software. Use the [setup guide](INSTALL.md) for new runs.
 
-Open **[modules/RoboticsBob](modules/RoboticsBob/README.md)** as its own project in IBM Bob to load the RoboticsBob mode, 24 skills and 17 commands. Keep the hidden .bob directory. Start with the [operator guide](modules/RoboticsBob/docs/enterprise.md). Run `/roboticsbob-enterprise` for a local simulation with the verified Python environment active.
+| Start with | What you can do |
+|---|---|
+| [Workbook](Workbook.html) | Complete five practice cases. Check, print or export a response. |
+| [Operations lab](modules/Start.html) | Review repairs, fleet dispatch, assembly, costs, 25 profiles and the evidence behind each result. |
+| [Engineering desk](modules/Engineering.html) | Compare two arm designs and inspect CAD, simulated controls, training and faults. |
+| [Warehouse study](Study.html) | Explore and export 18 measures for 20 pairs of simulated shifts. |
+| [Offline handbook](Guide.html) | Search 27 chapters, from setup to engineering details. |
+| [Disconnected workstation guide](onprem/README.md) | Stage dependencies, install offline and verify local results. |
+| [IBM Bob guide](BOB.md) | Open this folder for the evidence exercise or `modules/RoboticsBob` for the engineering and operations mode. |
 
-- [Inspection and work order recovery](modules/RoboticsBob/docs/maintenance.md) · [30-robot replay](modules/demonstrations/warehouse/replay.html) · [Connector comparison](modules/demonstrations/assembly/comparison.html)
-- [25 enterprise opportunities](modules/demonstrations/coverage.csv) · [234 regression tests](modules/evidence/enterprise/tests.json) · [Release assessment](modules/RoboticsBob/docs/enterprise-readiness.md)
-- [MIT license](modules/RoboticsBob/LICENSE) applies to project-owner code. [Review the scope](modules/RoboticsBob/NOTICE.md) for other materials.
+From this folder try `python3 -I -B roboticsbob.py lab` and `python3 -I -B roboticsbob.py audit` with Python 3.10 or later. These commands verify the full package before starting. Use fresh sibling folders for output. Keep a separate working copy for notes and IDE changes.
 
-All results are simulated. Production, live enterprise integration and physical deployment remain on hold. The outer workspace below preserves the original evidence exercises and reviewer mode.
+**Simulation only.** See [release limits](RELEASE.md), [MIT license](modules/RoboticsBob/LICENSE) and [scope notice](modules/RoboticsBob/NOTICE.md). This independent project has no physical or production authorization.
 
 ## Original robotics evidence lab
 

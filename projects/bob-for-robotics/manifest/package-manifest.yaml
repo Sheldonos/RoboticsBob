@@ -1,10 +1,14 @@
 package_id: bob-for-robotics
-version: 1.1.0
+version: 3.2.0-alpha.1
 standard_version: 1.0.0
-display_name: Robotics evidence
+display_name: RoboticsBob
 entry_point: README.md
 packaging: standalone
 interfaces:
+- Start Here.html
+- Workbook.html
+- roboticsbob.py
+- onprem/kit.py
 - Bob IDE
 - lab/run.py
 targets:

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evidence workbook · RoboticsBob</title>
+<style>
+:root{
+  color-scheme:light; --paper:#f6f5ef; --ink:#162d40; --text:#42586a; --teal:#08645e; --sea:#d8eee7;
+  --line:#ced8d2; --white:#fffefa; --rust:#8b3f16; --peach:#fcead9;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--paper); color:var(--ink)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
+button,select,summary{cursor:pointer}
+button,select{padding:9px 14px;font-weight:600;border:1px solid #8faba7;border-radius:8px;background:transparent;min-height:44px}
+button:hover,select:hover{background:var(--sea)}
+button.main{background:var(--teal);color:white;border-color:var(--teal)}
+button.main:hover{background:#044842}
+:focus-visible{outline:3px solid #b25a11;outline-offset:4px}
+:focus:not(:focus-visible),h1:focus{outline:none}
+.skip{position:absolute;left:-100vw}
+.skip:focus{left:10px;top:10px;padding:12px;background:var(--white);z-index:3}
+.wrap{max-width:1176px;padding:0 32px;margin:auto}
+.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.between{justify-content:space-between}
+header{background:var(--ink);color:white}
+header .wrap{padding-block:16px}
+header a{color:white}
+.brand{font-weight:750;letter-spacing:-.4px;font-size:1.15rem}
+.brand span{font-weight:450;color:#e2e9ed;border-left:1px solid #8796a2;padding-left:14px;letter-spacing:0;font-size:.97rem}
+.brand svg{width:32px;height:32px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:24px 0 0}
+nav a{display:flex;align-items:center;gap:9px;min-height:49px;padding:9px 12px;border-bottom:2px solid var(--line);text-decoration:none;font-weight:600;color:var(--text)}
+nav a:hover{background:#eaeee9}
+nav a[aria-current]{background:var(--sea);border-color:var(--teal);color:var(--teal)}
+nav a.done::after{content:'✓';font-weight:700;margin-left:auto}
+.num,.kicker,.time{font:600 .82rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.035em}
+.num{font-size:.76rem}
+main{padding:34px 0 25px}
+.kicker{text-transform:uppercase;color:var(--teal);letter-spacing:.09em}
+h1{font-size:clamp(2rem,4.5vw,3.15rem);letter-spacing:-.046em;line-height:1.12;padding:6px 0 10px;text-wrap:balance}
+.intro{color:var(--text);font-size:1.09rem;max-width:73ch}
+.columns{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:36px;margin:26px 0 22px;align-items:start}
+.sheet{border:1px solid var(--line);background:var(--white);border-radius:14px;overflow:hidden}
+.sheet h2{font-size:1rem;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sheet h2 span{font-weight:500;color:var(--teal);font-size:.88rem}
+.evidence{padding:20px}
+.evidence>*+*{margin-top:16px}
+.evidence p{color:var(--text)}
+.evidence b{color:var(--ink)}
+.evidence figure{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.frame{background:#e9f2ed;padding:13px 4px;border-radius:7px;text-align:center;font-size:.95rem}
+.frame:nth-child(2){background:#f6eee0}
+.frame svg{display:block;width:100%;max-width:150px;margin:10px auto}
+.frame strong{display:block}
+.frame .time{font-size:.75rem;color:var(--text)}
+.rule{border-left:3px solid var(--teal);padding-left:12px}
+.sources{background:#eef2ed;display:flex;gap:10px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding:15px 20px;font-size:.92rem}
+.sources a{font-weight:600}
+.sources small{width:100%;color:var(--text);font-size:.83rem}
+details{margin-top:15px;padding-left:3px}
+summary{font-weight:600;color:var(--teal);padding:8px 0}
+details p{margin:7px 0 12px;max-width:64ch;color:var(--text)}
+fieldset{border:0;padding:0;min-width:0;margin-bottom:21px}
+legend{padding:0;margin-bottom:11px;font-weight:700;font-size:1.09rem;line-height:1.4}
+.answer{display:flex;gap:11px;align-items:center;cursor:pointer;min-height:45px;border:1px solid var(--line);background:var(--white);border-radius:8px;padding:9px 13px;margin-bottom:6px}
+.answer:has(input:checked){border-color:var(--teal);background:#e8f5f0}
+.answer:hover{border-color:var(--teal)}
+.answer input{flex-shrink:0;width:18px;height:18px;margin:0}
+.numeric{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.numeric input{width:9rem;max-width:100%;background:var(--white);border:1px solid #708886;border-radius:7px;min-height:45px;padding:8px 12px}
+.hint,.numeric span{font-size:.92rem;color:var(--text)}
+.feedback:not(:empty){margin-top:10px;padding:10px 13px;background:var(--peach);color:#69300c;border-left:3px solid var(--rust)}
+.feedback.ok{background:var(--sea);color:#094e48;border-color:var(--teal)}
+#result{margin-top:14px;font-weight:600}
+#next{display:inline-block;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 5px;text-align:right}
+thead th{background:#e9f2ed}
+th:first-child{text-align:left}
+tbody th{font-weight:500;color:var(--text)}
+ol{list-style:none;padding:0;font-size:.96rem}
+li{display:grid;grid-template-columns:65px auto;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.time{color:var(--teal)}
+.peek{padding:12px 16px;background:var(--paper);border-radius:7px;margin-top:16px}
+.peek label{font-weight:600}
+.peek select{margin-left:8px;padding:4px 9px}
+.peek p{margin-top:9px;font-variant-numeric:tabular-nums}
+#notice:empty{display:none}
+#notice{font-weight:600;color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:20px 0 40px}
+footer p{color:var(--text);font-size:.9rem;max-width:62ch;margin-top:4px}
+footer button{font-size:.93rem}
+[hidden]{display:none!important}
+@media(max-width:950px){
+  .wrap{padding-inline:22px}nav a{padding:8px;gap:6px;font-size:.94rem}
+  .columns{gap:22px}.evidence{padding:15px}.sources{padding:14px 15px}
+}
+@media(max-width:830px){
+  .wrap{max-width:690px}nav{display:flex;flex-wrap:wrap;gap:5px;padding-top:14px}
+  nav a{flex:1 1 auto;justify-content:center;padding:6px;min-height:44px}
+  nav a.done::after{margin-left:3px}
+  main{padding-top:23px}.columns{grid-template-columns:minmax(0,1fr);margin-top:20px}
+  .brand span{display:none}header .wrap{padding-block:12px}.frame svg{max-width:130px}
+}
+@media(max-width:500px){
+  .wrap{padding-inline:15px}.line{gap:10px}.brand svg{width:26px;height:26px}
+  .brand{font-size:1.06rem}header a{font-size:.94rem}.intro{font-size:1rem}
+  .frame{font-size:.82rem}.frame .time{font-size:.7rem}
+  .evidence,.sheet h2,.sources{padding:13px}.evidence figure{gap:4px}
+  th,td{padding:8px 3px;font-size:.87rem}li{gap:5px}
+  .evidence figure{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .peek{padding:10px}.peek select{margin:6px 0 0}
+}
+@media print{
+  @page{margin:12.5mm}
+  :root{font-size:10.5pt;line-height:1.36;background:white;color:black}
+  nav,header a,button,.skip,#next,.peek,.sources small,footer,.hint{display:none!important}
+  header,.brand span{color:black;background:white}
+  header .wrap{padding-block:0}.brand svg,details:not([open]){display:none}
+  details{margin-top:5px}details p{max-width:none}summary{padding:4px 0}
+  .intro{max-width:none}legend{margin-bottom:5px}
+  th,td{padding:5px}
+  .wrap{padding:0}
+  main,.columns{padding:0;margin:10px 0}
+  .columns{display:block}h1{font-size:20pt}
+  .sheet,.answer,fieldset,details,.feedback{break-inside:avoid}
+  .sheet,.evidence,.sources{padding:4px}
+  fieldset{margin-top:10px;margin-bottom:8px}.answer{padding:3px 8px;min-height:0}
+  .frame svg{max-height:65px}
+  .sources{padding:3px;gap:5px 12px}.evidence>*+*{margin-top:6px}
+  .answer{margin:2px 0}.answer input{height:14px;width:14px}
+  .sheet h2{padding:5px}li{padding:3px 0}
+  .feedback:not(:empty){padding:4px 8px;margin-top:4px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#title">Skip to exercise</a>
+<header>
+  <div class="wrap line between">
+    <div class="line brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#a4e4d6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28h16M8 25l-2-9L16 6l9 6v5m-4 4v-4h8v4M13 25l-2-8 7-7 5 3"/><circle cx="17" cy="7" r="3" fill="#162d40"/><circle cx="8" cy="16" r="3" fill="#162d40"/></svg>
+      RoboticsBob <span>Evidence workbook</span>
+    </div>
+    <a href="Start%20Here.html">← Start here</a>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="cases" aria-label="Choose a practice case"></nav>
+  <main>
+    <noscript>
+      <style>footer{display:none}</style>
+      <h1 id="title">Evidence workbook</h1>
+      <p>Enable JavaScript for the interactive exercises. For a text-only activity, follow the <a href="DAY_ONE.md">first shift guide</a> and <a href="examples/worked-review.md">worked review</a>.</p>
+    </noscript>
+    <div id="exercise"></div>
+  </main>
+  <footer>
+    <div class="line between">
+      <b id="progress">Offline practice</b>
+      <div class="line">
+        <button id="print" type="button">Print this case</button>
+        <button id="save" type="button">Save checked work (.txt)</button>
+      </div>
+    </div>
+    <p id="notice" role="status"></p>
+    <p>Synthetic practice only. No equipment, live systems or approvals. Answers stay in this tab until you reload or leave. Save a local copy before closing.</p>
+  </footer>
+</div>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const runs='modules/demonstrations/';
+const evidence='modules/evidence/enterprise/';
+const guides='modules/RoboticsBob/docs/';
+
+// Selected columns from benchmark/paired.csv. Each row uses a shared order stream.
+// Seed, fixed missed, adaptive missed, fixed mean recovery (s), adaptive mean recovery (s).
+const pairs=[
+  [1042,127,19,1210,1210],[1043,123,24,1210,1210],[1044,102,27,1210,1210],[1045,131,24,1210,1210],
+  [1046,110,30,1210,1210],[1047,126,24,1210,1210],[1048,122,33,1210,1210],[1049,149,22,1210,1210],
+  [1050,126,27,1210,1210],[1051,102,23,1210,1210],[1052,101,28,1210,1285],[1053,140,27,1210,1210],
+  [1054,136,28,1210,1285],[1055,100,28,1210,1210],[1056,113,28,1210,1285],[1057,109,25,1210,1210],
+  [1058,108,29,1210,1210],[1059,153,25,1210,1210],[1060,125,31,1210,1210],[1061,110,19,1210,1210]
+];
+const mean=i=>pairs.reduce((s,row)=>s+row[i],0)/pairs.length;
+function trays(event,seen){
+  const tile=x=>`<g transform="translate(${x},0)">
+    <path d="M0 22 7 10h43l-6 12Z" fill="#fffefa"/>
+    <path d="M0 22h44v19H0zM44 22l6-12v19l-6 12Z" fill="#b6d9ce"/>
+    <text x="22" y="36" font-size="13" stroke="none" fill="#162d40" font-weight="700" text-anchor="middle">${x===4?'A':'B'}</text></g>`;
+  const part=`<g transform="translate(${seen==='A'?18:75},0)" fill="#dc8145">
+    <path d="M0 6 5 1h15l-5 5v13H0Z"/><path d="m15 6 5-5v13l-5 5Z" fill="#b75f2f"/>
+    <path d="M0 6h15l5-5H5Z" fill="#ffd29b"/></g>`;
+  return `<div class="frame"><span class="time">EVENT 0${event}</span>
+    <svg viewBox="0 0 115 48" aria-hidden="true" stroke="#234555" stroke-linejoin="round" stroke-width="1.25">
+      ${tile(4)}${tile(61)}
+      ${seen?part:'<rect x="1" y="1" width="113" height="45" rx="4" fill="#e8dcc5" stroke-dasharray="4 3"/><text x="57" y="32" stroke="none" font-weight="bold" font-size="25" text-anchor="middle" fill="#795229">?</text>'}
+    </svg><strong>${seen?'Seen on '+seen:'View blocked'}</strong></div>`;
+}
+function table(labels,rows){
+  return `<table><thead><tr>${labels.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(([name,...values])=>`<tr><th scope="row">${name}</th>${values.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const cases=[
+  {
+    id:'observation',name:'Observation',role:'Students & educators',title:'Where was the object?',
+    intro:'A camera watches two trays. Reconstruct the record from three frames and decide what a second observer could verify.',
+    evidence:'Camera log',run:'3 events',
+    body:`<figure aria-label="Object sightings in time order">${trays(1,'A')}${trays(2)}${trays(3,'B')}</figure>
+      <p>At event 2, the view is blocked. The record still carries the label A from the earlier sighting.</p>
+      <p class="rule"><b>Last seen</b> means the latest clear sighting up to that point. <b>Current</b> describes what the camera can establish in that frame.</p>`,
+    links:[['Worked review','examples/worked-review.md'],['Original exercise','LAB.md'],['Source record','modules/RoboticsBob/robotics.py']],
+    questions:[
+      {question:'What should the record say at event 2?',options:['Last seen A, current A','Last seen A, current unknown','Last seen B, current unknown'],answer:1,
+        why:'A is the only earlier sighting. The blocked camera cannot confirm a current location.'},
+      {question:'What does event 3 establish?',options:['The object moved directly from A to B.','The object moved during event 2.','The object is visible on B at event 3.'],answer:2,
+        why:'The later frame places the object on B. The record leaves its route and the time of the move unknown.'}
+    ],
+    prompt:'In pairs, cover the last frame. Have one person describe what they can see and the other record “last seen” and “current.” Reveal the frame. Which earlier entry should change?',
+    key:'Keep the earlier entries intact. The current locations in time order are A, unknown, B. A new observation during the gap could add evidence.'
+  },
+  {
+    id:'maintenance',name:'Maintenance',role:'Shift teams & technicians',title:'Did the repair hold?',
+    intro:'Two alerts refer to the same conveyor, C101. Build a shift handoff that separates the work order from proof of repair.',
+    evidence:'C101 event log',run:'Seed 42',
+    body:`<p>Time is in simulated seconds. The fixture requires two fresh rechecks after repair. Any score above 3 fails the recheck.</p>
+      <ol>${[
+        ['180 s','The reply to the order request goes missing.'],['182 s','A record lookup finds the matching order W4.'],
+        ['812 s','The technician reports the first repair.'],['827 s','The recheck scores <b>9.41617</b>.'],
+        ['1,457 s','The technician reports a second repair.'],['1,472 s','The verifier rejects an old reading.'],
+        ['1,502 s','Two fresh scores pass, 1.11224 and 0.55016.'],['1,532 s','A separate supervisor signs off and the record confirms closure.']
+      ].map(([t,txt])=>`<li><span class="time">${t}</span><span>${txt}</span></li>`).join('')}</ol>`,
+    links:[['Event log',runs+'maintenance/events.json'],['Order history',runs+'maintenance/maximo-exchanges.json'],['Case rules',guides+'maintenance.md']],
+    questions:[
+      {question:'How many new orders does this C101 incident account for?',options:['One. The lookup found W4.','Two. Each alert created an order.','None. The missing reply means the request failed.'],answer:0,
+        why:'The lookup matches the original request to W4. A missing reply leaves the outcome uncertain until the lookup.'},
+      {question:'Which handoff is accurate at 827 seconds?',options:['W4 is complete because a repair was reported.','W4 is open because the recheck failed.','W4 is closed because the later scores passed.'],answer:1,
+        why:'The score of 9.41617 exceeds 3. The passing evidence and closure arrive after the second repair.'}
+    ],
+    prompt:'Ask one reviewer to describe the record at 827 seconds and another at 1,502 seconds. What is still missing at the second checkpoint?',
+    key:'The first checkpoint shows failed verification. By the second, two fresh readings pass, but separate supervisor review and confirmed closure only appear at 1,532 seconds.'
+  },
+  {
+    id:'assembly',name:'Assembly',role:'Engineers & designers',title:'What changed at the socket?',
+    intro:'A simulated connector meets a shifted socket. Compare a fixed target with a target corrected using 12 synthetic calibration pairs.',
+    evidence:'Insertion comparison',run:'Seed 42',
+    body:`${table(['Measure','Fixed','Corrected'],[
+      ['Axis error','2.826 mm','0.035 mm'],['Depth','0.014 mm','5.303 mm'],['Rim contact','Yes','No'],['Settled after release','No','Yes'],
+      ['Shifted targets passed','0 of 64','64 of 64'],['Original targets passed','64 of 64','64 of 64']
+    ])}<p>Depth and axis error describe a single insertion per method. The target counts come from separate tests on examples withheld from calibration.</p>
+    <p class="rule">The simulator models the carrier and socket. The fixture has no electrical continuity measurement.</p>`,
+    links:[['Compare insertions',runs+'assembly/comparison.html'],['Results',runs+'assembly/summary.json'],['Methods',guides+'assembly.md']],
+    questions:[
+      {question:'How much deeper was the corrected insertion?',unit:'mm',hint:'Subtract the displayed depths. Use three decimal places.',answer:5.289,
+        why:'5.303 − 0.014 = 5.289 mm. Both values are simulated insertion depths.'},
+      {question:'Which conclusion fits the data?',options:['The connector passed electrical testing.','The corrected method seated the connector in the simulation.','The model completed 64 physical insertions.'],answer:1,
+        why:'The corrected insertion settled without rim contact. The 64 trials measure target performance in a separate synthetic test.'}
+    ],
+    prompt:'Compare the original and shifted targets. Does the improvement on shifted targets come at a measurable cost to the original test set?',
+    key:'Both methods passed all 64 original targets. The corrected method gained 64 passes on the shifted set. Evidence from other fixtures would be needed to assess generalization.'
+  },
+  {
+    id:'warehouse',name:'Warehouse',role:'Researchers & analysts',title:'Which trade-off does the average hide?',
+    intro:'Compare dispatch policies across 20 paired shifts. Each pair shares the same 1,000 orders and disruptions. A missed cutoff includes late or unverified orders.',
+    evidence:'Means across all 20 pairs',run:'Seeds 1042–1061',
+    body:`${table(['Per shift','Fixed','Adaptive'],[
+      ['Missed cutoffs',mean(1),mean(2)],['Mean recovery',mean(3)+' s',mean(4)+' s']
+    ])}
+    <div class="peek"><label for="seed">Inspect one pair</label> <select id="seed">${pairs.map(([seed],i)=>`<option value="${i}">Seed ${seed}</option>`).join('')}</select>
+      <p id="sample" role="status"></p></div>
+    <p>Try seed 1052. The pair changes here while the table above always averages all 20 shifts per policy.</p>
+    <p class="rule">Recovery time covers resolved incidents only. Each shift also includes a damaged item on hold.</p>`,
+    links:[['Paired data (CSV)',runs+'benchmark/paired.csv'],['Summary',runs+'benchmark/summary.json'],['Method',guides+'warehouse.md']],
+    questions:[
+      {question:'On average, how many fewer orders missed their cutoff with adaptive dispatch?',unit:'per 1,000',hint:'Use the two means. Give the reduction as a positive number.',answer:94.6,
+        why:'120.65 − 26.05 = 94.60 fewer missed cutoffs per 1,000. The denominator is the number of released orders.'},
+      {question:'How did mean recovery time change?',options:['It fell by 11.25 seconds.','It rose by 75 seconds across the 20-pair average.','It rose by 11.25 seconds.'],answer:2,
+        why:'1,221.25 − 1,210 = 11.25 seconds longer. Three pairs each took 75 seconds longer and 17 pairs tied.'}
+    ],
+    prompt:'Find all seeds where adaptive dispatch recovered more slowly. Explain why reporting only a lower missed-cutoff count would conceal a trade-off.',
+    key:'Seeds 1052, 1054 and 1056 show longer recovery. The policies use the same simulated disruptions, so further tests on different incident schedules would help assess the effect.'
+  },
+  {
+    id:'review',name:'On-prem review',role:'Government researchers & site reviewers',title:'What does the receipt prove?',
+    intro:'A research team is evaluating a package for a disconnected lab. Separate recorded results from claims that still need evidence on the intended system.',
+    evidence:'Saved release evidence',run:'3.1.0-alpha.1',
+    body:`${table(['Record','Recorded result'],[
+      ['Demo receipt','123 files · CONSISTENT'],['Production release','HOLD'],['Physical authorization','False'],['Local event journal','2,294 confirmed · 0 pending'],['Open issues','4'],['OpenShift check','Template rendered locally']
+    ])}<p>The journal tracks local message receipts. The four issues cover detector false alarms, unverified orders, assisted assembly and slower recovery.</p>
+    <p class="rule">The template requests blocked network traffic. This evidence set includes no deployment or measured network isolation on a target cluster.</p>`,
+    links:[['Receipt',evidence+'receipt.json'],['Run report',runs+'report.json'],['Reproduction record',evidence+'reproduction.json'],['Template',evidence+'openshift.yaml']],
+    questions:[
+      {question:'How should the team summarize the saved run?',options:['All business exceptions were resolved.','The saved demo was internally consistent. Four issues remain.','The journal confirms a live enterprise deployment.'],answer:1,
+        why:'Receipt counts describe the simulator’s message log. The run report still lists four issues and the receipt records a production hold.'},
+      {question:'What evidence is missing for a claim of isolation on the intended cluster?',options:['A site-reviewed test of actual network enforcement on the target environment.','Another copy of the rendered template.','The number of saved simulation files.'],answer:0,
+        why:'Rendering shows the requested configuration. Only an authorized assessment in the intended environment can establish how the site enforces it.'}
+    ],
+    prompt:'Ask a second reviewer to find the four issues in the receipt, then draft a one-sentence statement of scope for a research meeting.',
+    key:'A suitable statement is “The supplied local simulation reconciled its records and retained four exceptions. Target-site isolation, deployment readiness and field performance remain unverified.”'
+  }
+];
+// Only predefined answers and short decimal strings are retained, in page memory.
+const progress=cases.map(item=>({checked:false,answers:item.questions.map(()=>''),seed:'0'}));
+let current=0;
+function validNumber(s){
+  return /^\d{1,4}(?:[.,]\d{1,5})?$/.test(s.trim());
+}
+function isRight(question,value){
+  return question.options?String(question.answer)===value:
+    validNumber(value)&&Number(value.trim().replace(',','.'))===question.answer;
+}
+function score(i){
+  return cases[i].questions.filter((q,j)=>isRight(q,progress[i].answers[j])).length;
+}
+function update(){
+  let completed=0;
+  cases.forEach((item,i)=>{
+    const link=byId('case-'+i);
+    if(i===current) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+    const done=progress[i].checked&&score(i)===item.questions.length;
+    if(done) completed++;
+    link.classList.toggle('done',done);
+    link.setAttribute('aria-label',item.name+(done?', both correct':''));
+  });
+  byId('progress').textContent=completed+' of '+cases.length+' cases solved';
+  byId('notice').textContent='';
+}
+function questionMarkup(q,j){
+  const controls=q.options?q.options.map((text,n)=>
+    `<label class="answer"><input type="radio" name="answer${j}" value="${n}"><span>${text}</span></label>`
+  ).join(''):`<p class="hint" id="hint${j}">${q.hint}</p>
+    <label class="numeric"><input name="answer${j}" inputmode="decimal" aria-label="Your answer in ${q.unit}" aria-describedby="hint${j}" maxlength="10"><span>${q.unit}</span></label>`;
+  return `<fieldset aria-describedby="feedback${j}"><legend>${j+1}. ${q.question}</legend>
+    ${controls}<div class="feedback" id="feedback${j}"></div></fieldset>`;
+}
+function mark(){
+  const item=cases[current], state=progress[current];
+  item.questions.forEach((q,j)=>{
+    const value=state.answers[j], correct=isRight(q,value);
+    const feedback=byId('feedback'+j);
+    feedback.classList.toggle('ok',state.checked&&correct);
+    byId('practice').querySelectorAll('[name="answer'+j+'"]').forEach(input=>{
+      if(state.checked&&!correct)input.setAttribute('aria-invalid','true');
+      else input.removeAttribute('aria-invalid');
+    });
+    const missing=q.options?!value:!validNumber(value);
+    const error=q.options?'Select one answer.':'Enter a positive number, using a decimal point or comma.';
+    feedback.textContent=!state.checked?'':missing?error:(correct?'Correct. ':'Try again. ')+q.why;
+  });
+  const total=score(current);
+  const success=state.checked&&total===item.questions.length;
+  byId('result').textContent=state.checked?`${total} of ${item.questions.length} correct. ${success?'Case solved.':'Read the feedback and try again.'}`:'';
+  const next=byId('next');
+  next.hidden=!success;
+  if(success){
+    const order=cases.slice(current+1).concat(cases.slice(0,current));
+    const suggested=order.find(c=>{
+      const k=cases.indexOf(c);
+      return !progress[k].checked||score(k)<c.questions.length;
+    });
+    next.href=suggested?'#'+suggested.id:'#save';
+    next.textContent=suggested?'Next case · '+suggested.name+' →':'All cases solved · Go to save options';
+  }
+  update();
+}
+function display(moveFocus){
+  const index=cases.findIndex(c=>'#'+c.id===location.hash);
+  if(index===-1&&moveFocus&&location.hash)return;
+  current=Math.max(0,index);
+  const item=cases[current],state=progress[current];
+  document.title=item.name+' · RoboticsBob workbook';
+  byId('exercise').innerHTML=`
+    <p class="kicker">Simulation &nbsp;/&nbsp; Case 0${current+1} &nbsp;/&nbsp; ${item.role}</p>
+    <h1 id="title" tabindex="-1">${item.title}</h1>
+    <p class="intro">${item.intro}</p>
+    <div class="columns">
+      <section aria-labelledby="record">
+        <div class="sheet">
+          <h2 class="line between" id="record">${item.evidence}<span>${item.run}</span></h2>
+          <div class="evidence">${item.body}</div>
+          <div class="sources">
+            <small>Local sources open separately or download</small>
+            ${item.links.map(([title,path])=>`<a href="${path}" target="_blank" rel="noopener noreferrer">${title}</a>`).join('')}
+          </div>
+        </div>
+        <details>
+          <summary>Teaching notes &amp; discussion</summary>
+          <p>${item.prompt}</p><p><b>Review guide.</b> ${item.key}</p>
+        </details>
+      </section>
+      <form id="practice" autocomplete="off" aria-label="Practice questions">
+        ${item.questions.map(questionMarkup).join('')}
+        <div class="line"><button class="main" type="submit">Check answers</button><button id="clear" type="button">Reset case</button></div>
+        <p id="result" role="status" tabindex="-1"></p>
+        <a id="next" hidden></a>
+      </form>
+    </div>`;
+  if(item.id==='warehouse'){
+    const select=byId('seed');
+    select.value=state.seed;
+    select.onchange=()=>{
+      state.seed=select.value;
+      const [,fm,am,fr,ar]=pairs[Number(state.seed)];
+      byId('sample').textContent=`Missed cutoffs · Fixed ${fm}, adaptive ${am}. Mean recovery · Fixed ${fr} s, adaptive ${ar} s.`;
+    };
+    select.onchange();
+  }
+  const form=byId('practice');
+  state.answers.forEach((v,j)=>{form.elements.namedItem('answer'+j).value=v});
+  function readAnswers(){
+    state.answers=item.questions.map((q,j)=>form.elements.namedItem('answer'+j).value);
+  }
+  form.oninput=()=>{
+    readAnswers();
+    if(state.checked){state.checked=false;mark()}
+    byId('result').textContent='';
+  };
+  form.onsubmit=e=>{
+    e.preventDefault();
+    readAnswers();
+    state.checked=true;
+    mark();
+    if(score(current)===item.questions.length)byId('result').focus();
+    else {
+      const wrong=item.questions.findIndex((q,j)=>!isRight(q,state.answers[j]));
+      const field=form.querySelectorAll('fieldset')[wrong];
+      (field.querySelector('input:checked')||field.querySelector('input')).focus();
+    }
+  };
+  byId('clear').onclick=()=>{
+    form.reset();
+    if(item.id==='warehouse'){byId('seed').value='0';byId('seed').onchange()}
+    state.answers.fill('');
+    state.checked=false;
+    mark();
+    form.querySelector('input').focus();
+    byId('result').textContent='Case answers cleared.';
+  };
+  mark();
+  if(moveFocus){
+    window.scrollTo(0,0);
+    byId('title').focus({preventScroll:true});
+  }
+}
+function exportWork(){
+  const lines=['RoboticsBob | Evidence workbook','Synthetic exercises only. This is a practice record, with no authorization or certification.',''];
+  let count=0;
+  cases.forEach((item,i)=>{
+    const state=progress[i];
+    if(!state.checked)return;
+    count++;
+    lines.push('CASE 0'+(i+1)+' | '+item.title,score(i)+' of '+item.questions.length+' correct',item.intro,'');
+    item.questions.forEach((q,j)=>{
+      const v=state.answers[j];
+      const response=q.options?q.options[v]:validNumber(v)?v.trim()+' '+q.unit:null;
+      lines.push(q.question,'Your answer — '+(response||'No valid answer'),
+        (isRight(q,v)?'Correct. ':'Review. ')+q.why,'');
+    });
+    lines.push('Discussion — '+item.prompt,'Local references',...item.links.map(([title,path])=>title+' — '+path),'');
+  });
+  if(!count){
+    byId('notice').textContent='Select Check answers on a case before saving your work.';
+    return;
+  }
+  const file=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=file;
+  link.download='RoboticsBob-workbook.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(file),30000);
+  byId('notice').textContent='Requested a download of '+count+' checked '+(count===1?'case.':'cases.')+' If downloads are blocked, print this case instead.';
+}
+byId('cases').innerHTML=cases.map((c,i)=>`<a id="case-${i}" href="#${c.id}"><span class="num">0${i+1}</span>${c.name}</a>`).join('');
+byId('print').onclick=()=>window.print();
+byId('save').onclick=exportWork;
+window.addEventListener('hashchange',()=>display(true));
+display(false);
+</script>
+</body>
+</html>

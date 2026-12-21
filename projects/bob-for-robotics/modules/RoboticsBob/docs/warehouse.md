@@ -3,11 +3,11 @@
 Run a simulated eight-hour shift and a separate 20-pair comparison from the source root with the project Python environment active. Choose a fresh directory outside the source tree.
 
 ```sh
-python -B -m enterprise warehouse ../warehouse-shift --seed 42 --benchmark
+python -B -m enterprise warehouse ../../../warehouse-shift --seed 42 --benchmark
 python -B -m unittest enterprise_tests.test_warehouse
 ```
 
-Open `../warehouse-shift/warehouse/replay.html` locally. Switch policies at the same time, select an AMR, pause, scrub or jump to one of the 12 disruptions. The display uses captured states after each 10-second step. The time beside a disruption marks its onset. For package exceptions it marks order release, and the defect is observed later at the shelf or station.
+Open `../../../warehouse-shift/warehouse/replay.html` locally. Switch policies at the same time, select an AMR, pause, scrub or jump to one of the 12 disruptions. The display uses captured states after each 10-second step. The time beside a disruption marks its onset. For package exceptions it marks order release, and the defect is observed later at the shelf or station.
 
 ## How one order moves
 

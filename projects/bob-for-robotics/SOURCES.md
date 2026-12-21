@@ -1,6 +1,6 @@
 # Sources and scope
 
-The modules come from the reviewed native workspaces in [IBM Bob Assets](https://github.com/Sheldonos/ibm-bob-assets). RELEASE-SHA256SUMS pins the local files. Versions below describe the native components. Consult each guide for source references, terms and hardware or service requirements. Preserve notices with each module.
+The module originated in the IBM Bob Assets collection. This distribution is self-contained in the [public RoboticsBob repository](https://github.com/Sheldonos/RoboticsBob). No access to the original collection is needed. RELEASE-SHA256SUMS pins the local files. Versions below describe the native components. Consult each guide for source references, terms and hardware or service requirements. Preserve notices with each module.
 
 - [`RoboticsBob`](modules/RoboticsBob/README.md) · 3.1.0-alpha.1 · [provenance](modules/RoboticsBob/registry/provenance.json)
 

@@ -76,10 +76,10 @@ There is no automatic restart. Check the cause and rerun in a fresh directory. A
 The optional adapter uses Drake 1.60.0 and NumPy 2.5.5 on CPython 3.12. Keep its dependencies separate. From the package directory, substitute the actual absolute project path below.
 
 ```sh
-uv venv ../drake-env --python 3.12
-uv pip install --python ../drake-env/bin/python --only-binary :all: drake==1.60.0 numpy==2.5.5
-../drake-env/bin/python -B -m rb.sim_drake /path/to/project/operation
-../drake-env/bin/python -B -m rb_tests.test_sim_drake /path/to/project
+uv venv ../../../drake-env --python 3.12
+uv pip install --python ../../../drake-env/bin/python --only-binary :all: drake==1.60.0 numpy==2.5.5
+../../../drake-env/bin/python -B -m rb.sim_drake /path/to/project/operation
+../../../drake-env/bin/python -B -m rb_tests.test_sim_drake /path/to/project
 ```
 
 The first command after installation prints one JSON report to stdout and exits nonzero on failure. The regression command requires the full project, including both generalization trials and the obstacle trial. It checks four successful runs and rejection of an obstacle failure, altered XML, altered tool coordinates, an out-of-range joint and missing samples. The negative checks operate on private temporary copies. No network calls or credentials are needed after installation.
