@@ -56,8 +56,16 @@ for (const [id,label,f] of chapters) {
     return '<a href="'+escape(file)+'">'+title+'</a>';
   };
   const source=fs.readFileSync(path.join(root,f),'utf8');
-  const html=marked.parse(source,{renderer}).replaceAll('<table>', '<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>').replaceAll('</table>', '</table></div>');
-  pages+='<article id="'+id+'" tabindex="-1">'+html+'<footer>Original document &nbsp; <a href="'+f+'">'+f+'</a></footer></article>\n';
+  // Name each scrollable table after the heading above it, numbering repeats within a chapter.
+  const used=new Map();
+  let heading=escape(label);
+  const html=marked.parse(source,{renderer}).replace(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>|<table>/g,(match,title)=>{
+    if(match!=='<table>'){heading=title.replace(/<[^>]+>/g,'').replaceAll('"','&quot;').trim();return match;}
+    const count=(used.get(heading)||0)+1;
+    used.set(heading,count);
+    return '<div class="table" tabindex="0" role="region" aria-label="Table: '+heading+(count>1?' '+count:'')+'"><table>';
+  }).replaceAll('</table>', '</table></div>');
+  pages+='<article id="'+id+'" tabindex="-1" aria-label="'+escape(label)+'">'+html+'<footer>Original document &nbsp; <a href="'+f+'">'+f+'</a></footer></article>\n';
 }
 const frame=fs.readFileSync(new URL('handbook.template',import.meta.url),'utf8');
 fs.writeFileSync(path.join(root,'Guide.html'),frame.replace('@@nav@@',()=>nav).replace('@@pages@@',()=>pages));

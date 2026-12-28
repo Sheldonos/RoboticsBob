@@ -18,11 +18,12 @@ a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
 button,select,summary{cursor:pointer}
-button,select{padding:9px 14px;font-weight:600;border:1px solid #8faba7;border-radius:8px;background:transparent;min-height:44px}
+button,select{padding:9px 14px;font-weight:600;border:1px solid #708886;border-radius:8px;background:transparent;min-height:44px}
 button:hover,select:hover{background:var(--sea)}
 button.main{background:var(--teal);color:white;border-color:var(--teal)}
 button.main:hover{background:#044842}
 :focus-visible{outline:3px solid #b25a11;outline-offset:4px}
+header :focus-visible{outline-color:#ffc08a}
 :focus:not(:focus-visible),h1:focus{outline:none}
 .skip{position:absolute;left:-100vw}
 .skip:focus{left:10px;top:10px;padding:12px;background:var(--white);z-index:3}
@@ -329,7 +330,7 @@ function update(){
     const done=progress[i].checked&&score(i)===item.questions.length;
     if(done) completed++;
     link.classList.toggle('done',done);
-    link.setAttribute('aria-label',item.name+(done?', both correct':''));
+    link.setAttribute('aria-label','0'+(i+1)+' '+item.name+(done?', both correct':''));
   });
   byId('progress').textContent=completed+' of '+cases.length+' cases solved';
   byId('notice').textContent='';

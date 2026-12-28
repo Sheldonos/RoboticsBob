@@ -13,7 +13,7 @@ header a{color:white;font-size:15px}
 main{display:grid;grid-template-columns:264px minmax(0,1fr);gap:44px}
 aside{padding:25px 22px 40px 1px;position:sticky;top:0;overflow:auto;height:100vh;border-right:1px solid #c9d6d2}
 summary{cursor:pointer;font-weight:650;font-size:18px}
-input{margin:9px 0;padding:9px 12px;font:inherit;color:inherit;background:white;border:1px solid #809797;border-radius:5px;width:100%}
+input{margin:9px 0;padding:9px 12px;font:inherit;color:inherit;background:white;border:1px solid #708886;border-radius:5px;width:100%}
 aside a{display:block;text-decoration:none;padding:6px 9px;font-size:14px;color:#27465a;border-radius:4px}
 aside a:hover{background:#f1f1ec;text-decoration:underline}
 aside a[aria-current]{background:#ceeae1;font-weight:650;color:#004c43}
@@ -27,11 +27,13 @@ pre{padding:15px 18px;background:#0e2c3c;color:#dbfff7;border-radius:8px;white-s
 td,th{padding:12px;vertical-align:top;border:1px solid #c7d5d4;min-width:110px}th{background:#dfede8}blockquote{margin:20px 0;border-left:3px solid #007266;padding:0 18px}
 .ref,footer,#found{font-size:13px;color:#4a6370}footer{margin-top:40px;border-top:1px solid #c7d5d4;padding-top:20px}#found{display:block}
 [hidden]{display:none!important}
+.skip{position:absolute;left:-100vw}.skip:focus{left:10px;top:10px;padding:10px 14px;background:white;z-index:3}
 @media(max-width:820px){header div,main{padding-inline:18px}main{display:block}aside{position:static;max-height:45vh;height:auto;padding:14px 3px;border:0;border-bottom:1px solid #c7d5d4}article{padding-top:20px}ol,ul{padding-left:22px}}
 @media print{header,aside{display:none}main{display:block}article{padding:0}body{background:white;font-size:11pt}pre{background:white;color:black;border:1px solid}tr,pre{break-inside:avoid}td,th{min-width:0;font-size:9pt;padding:5px}}
 </style></head><body>
+<a class="skip" href="#content">Skip to chapter</a>
 <header><div><a href="Start%20Here.html">← RoboticsBob</a><span>Offline handbook</span><a href="Workbook.html">Workbook →</a></div></header>
-<main><aside><details open><summary>Chapters</summary><div id="filter" hidden><input type="search" placeholder="Search chapters" aria-label="Search titles and contents"><output id="found" aria-live="polite"></output></div><nav aria-label="Handbook chapters"><h2>Get started</h2><a href="#install">Install and verify</a>
+<main><aside aria-label="Handbook contents"><details open><summary>Chapters</summary><div id="filter" hidden><input type="search" placeholder="Search chapters" aria-label="Search titles and contents"><output id="found" aria-live="polite" aria-label="Search results"></output></div><nav aria-label="Handbook chapters"><h2>Get started</h2><a href="#install">Install and verify</a>
 <a href="#onprem">Disconnected workstation</a>
 <a href="#bob">IBM Bob workspaces</a>
 <a href="#review">Release notes</a>
@@ -59,9 +61,9 @@ td,th{padding:12px;vertical-align:top;border:1px solid #c7d5d4;min-width:110px}t
 <a href="#developer">Development and tests</a>
 <a href="#notice">License scope</a>
 </nav></details></aside>
-<div style="min-width:0"><article id="install" tabindex="-1"><h1>Install and verify RoboticsBob</h1>
+<div id="content" style="min-width:0"><article id="install" tabindex="-1" aria-label="Install and verify"><h1>Install and verify RoboticsBob</h1>
 <p>Use the <strong>bob-for-robotics.zip</strong> release asset. The application source, both IBM Bob workspaces, saved replays, drawings, tests and synthetic data are all inside. Browser exercises require no account or internet connection. Python, IBM Bob, third-party wheels, optional engineering tools and a compiler are separate.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Install and verify RoboticsBob"><table>
 <thead>
 <tr>
 <th>Choose a path</th>
@@ -158,9 +160,9 @@ cd ../..
 <li><strong>Moving or removing a lab.</strong> Close all open files and deactivate the environment. Retain required evidence under local policy. Remove only your own unneeded extraction and its dedicated environment, or install a new release side by side. Recreate the environment after moving machines.</li>
 </ul>
 <footer>Original document &nbsp; <a href="INSTALL.md">INSTALL.md</a></footer></article>
-<article id="onprem" tabindex="-1"><h1>RoboticsBob on a disconnected workstation</h1>
+<article id="onprem" tabindex="-1" aria-label="Disconnected workstation"><h1>RoboticsBob on a disconnected workstation</h1>
 <p>Use this guide for a lab, school or agency that wants the Python simulations on a locally managed computer. Each person works in a private directory. Pick the smallest setup that answers the research question. See <a href="#install">other installation profiles</a> for alternatives.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: RoboticsBob on a disconnected workstation"><table>
 <thead>
 <tr>
 <th>Task</th>
@@ -243,14 +245,14 @@ python3.12 -I -B onprem/kit.py install ../robotics-kit ../rb-env --sha256 &quot;
 <li>For upgrades, repeat staging and acceptance side by side. Retire superseded environments, kit copies and results under the site&#39;s disposal policy. The installer creates no system service and does not remove any prior files.</li>
 </ul>
 <footer>Original document &nbsp; <a href="onprem/README.md">onprem/README.md</a></footer></article>
-<article id="bob" tabindex="-1"><h1>IBM Bob workspaces</h1>
+<article id="bob" tabindex="-1" aria-label="IBM Bob workspaces"><h1>IBM Bob workspaces</h1>
 <p>IBM Bob is optional. Its use may involve services outside your computer. For a disconnected evaluation, use the browser, Python CLI and staged wheels. This project does not bundle a model, an IBM Bob installer or a hosted account. Check your organization&#39;s deployment and data policy before using an IDE, assistant or extension. Keep all optional connectors disabled on a disconnected machine.</p>
 <p>Start from a copy of the verified extraction. Two independent folders contain hidden <code>.bob</code> directories. Keep both intact. Open only one project at a time and follow its own <code>AGENTS.md</code>. Keep a clean copy for <code>roboticsbob.py</code> because a saved report changes the file inventory.</p>
 <h2>Classroom or shift review</h2>
 <p>Open <strong>bob-for-robotics</strong>. Select <strong>Robotics evidence · Analyst</strong> and try <code>/robotics-review</code>. The human operator runs <code>python3 -B lab/run.py</code> and supplies the result. Compare the observations to <a href="#worked">the worked review</a>. Use <code>/robotics-replay</code> to challenge a conclusion and <code>/robotics-handoff</code> for a draft. The <strong>Robotics evidence · Reviewer</strong> can save a new Markdown file in <code>reports/</code>. See <a href="#shift">the first shift</a>.</p>
 <h2>Engineering and operations</h2>
 <p>Open <strong>bob-for-robotics/modules/RoboticsBob</strong> by itself. Select <strong>RoboticsBob</strong>. Check that the module has 24 skills and the 17 commands below. Confirm which commands the client actually displays. If the mode is absent, check the selected directory, hidden files and approved client configuration. You can still run the <a href="#install">local CLI</a>.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Engineering and operations"><table>
 <thead>
 <tr>
 <th>Task</th>
@@ -276,7 +278,7 @@ python3.12 -I -B onprem/kit.py install ../robotics-kit ../rb-env --sha256 &quot;
 </tbody></table></div>
 <p>For a new run, activate the appropriate environment in the project terminal first. Review each command and destination. Keep automatic approvals empty. The included MCP entry is disabled by default. No live connection, hardware control, tenant operation or model evaluation is required. The original 18 paired client trials remain unscored. See <a href="#trials">trial methodology</a> before recording any new observations.</p>
 <footer>Original document &nbsp; <a href="BOB.md">BOB.md</a></footer></article>
-<article id="review" tabindex="-1"><h1>RoboticsBob 3.2.0-alpha.1 release notes</h1>
+<article id="review" tabindex="-1" aria-label="Release notes"><h1>RoboticsBob 3.2.0-alpha.1 release notes</h1>
 <p>This distribution expands access to the existing simulation and engineering software. It preserves the 3.1.0-alpha.1 enterprise engine, 3.0.0-alpha.1 engineering core, synthetic results and original failure cases. Version numbers in the recorded runs identify the component that produced them.</p>
 <h2>What you can do</h2>
 <ul>
@@ -301,7 +303,7 @@ python3.12 -I -B -m unittest discover -s onprem
 </ol>
 <p>Use synthetic inputs. Follow the <a href="#notice">license scope</a>, <a href="#governance">governance notes</a> and <a href="#safety">hardware boundaries</a>. Keep local evidence and records out of public issue reports.</p>
 <footer>Original document &nbsp; <a href="RELEASE.md">RELEASE.md</a></footer></article>
-<article id="class" tabindex="-1"><h1>Robotics evidence lab</h1>
+<article id="class" tabindex="-1" aria-label="Classroom exercise"><h1>Robotics evidence lab</h1>
 <p>Which tray has the most recent supported sighting?</p>
 <h2>Run from the extracted project root</h2>
 <p>Use Python 3.12. Keep all project folders together. The supplied examples use local records.</p>
@@ -324,7 +326,7 @@ python3.12 -I -B -m unittest discover -s onprem
 <p>Keep the draft on hold. Check the interpreter and any listed prerequisites, restore a clean extraction, and compare the exact file revision with <a href="#worked">the worked review</a>. For the business case, follow this recovery step.</p>
 <p>Ask for a new observation if the scene changes. Physical trials require a separate supervised setup.</p>
 <footer>Original document &nbsp; <a href="LAB.md">LAB.md</a></footer></article>
-<article id="shift" tabindex="-1"><h1>First shift · Robotics evidence</h1>
+<article id="shift" tabindex="-1" aria-label="First shift"><h1>First shift · Robotics evidence</h1>
 <p><strong>Operator</strong> · Robotics observer → <strong>Independent reviewer</strong> · Robotics engineer</p>
 <p><strong>First assignment</strong> · Which tray has the most recent supported sighting?</p>
 <p>Aim to deliver a defensible recommendation in a supervised exercise. No transaction, deployment, customer communication or production approval is part of this shift.</p>
@@ -356,7 +358,7 @@ python3.12 -B -m taf assess --scope SCP-001 --baseline BASE-001 --environment lo
 </code></pre>
 <p>The second command should still exit 1. This local snapshot remains a planning record. It does not watch the original folder. Recreate the inventory after a package change. For actual qualification, have the site owner model the authorized assets in a separate protected project, capture its baseline, record independent checks and recovery, and reassess the specific scope <span class="ref">[external reference]</span>. A shift note alone cannot change a TAF decision.</p>
 <footer>Original document &nbsp; <a href="DAY_ONE.md">DAY_ONE.md</a></footer></article>
-<article id="worked" tabindex="-1"><h1>Robotics evidence · worked review</h1>
+<article id="worked" tabindex="-1" aria-label="Worked review"><h1>Robotics evidence · worked review</h1>
 <p><strong>Review owner</strong> · Robotics engineer</p>
 <p><strong>Scope</strong> · Synthetic or recorded local evidence</p>
 <p>Which tray has the most recent supported sighting?</p>
@@ -371,7 +373,7 @@ python3.12 -B -m taf assess --scope SCP-001 --baseline BASE-001 --environment lo
 <p>Ask for a new observation if the scene changes. Physical trials require a separate supervised setup.</p>
 <p>Reproduce the <a href="#class">lab</a> before relying on the result. Record the input revision and any differences in a <a href="templates/review.md">fresh review</a>. External acceptance remains open.</p>
 <footer>Original document &nbsp; <a href="examples/worked-review.md">examples/worked-review.md</a></footer></article>
-<article id="diagnostics" tabindex="-1"><h1>RoboticsBob field guide</h1>
+<article id="diagnostics" tabindex="-1" aria-label="Five export diagnostics"><h1>RoboticsBob field guide</h1>
 <p>Use a de-identified JSON export from one isolated simulation. Start with the synthetic cases in <code>examples/</code>. Keep the recording ID, simulator version, ROS distribution, middleware, units, model revision and clock epoch in your own experiment log. Never attach a physical device to run these checks.</p>
 <h2>Investigate a dropped scan</h2>
 <ol>
@@ -396,7 +398,7 @@ python3.12 -B -m taf assess --scope SCP-001 --baseline BASE-001 --environment lo
 <p>In a separate checkout of the assets repository, open <code>packages/unpacked/RoboticsBob</code> and follow its AGENTS.md. Run <code>python3 robotics.py show tf2</code> for the native interface guide or <code>python3 robotics.py task &quot;inspect a tabletop arm&quot; --capability rebot</code> to resolve the arm workflow. A successful reviewed local checkout inspection with <code>--checkout DIR</code> yields <code>evidence.model</code> for the compare input. Keep the model digest with the simulation log. The synthetic examples need no checkout.</p>
 <p>Use the original OPERATIONS.md journal procedure for longer experiments. Label example reports as fixtures. A local validation of exported data alone cannot establish a successful simulator run or authorize hardware use.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/GUIDE.md">modules/RoboticsBob/GUIDE.md</a></footer></article>
-<article id="enterprise" tabindex="-1"><h1>Enterprise operations guide</h1>
+<article id="enterprise" tabindex="-1" aria-label="Operations overview"><h1>Enterprise operations guide</h1>
 <p>An inspection is useful only if someone can establish which asset was repaired, whether the repair held and how much it cost. This alpha connects that decision to two other workflows on a shared local runtime. The warehouse checks custody and order receipts. The arm verifies an ordered kit from simulated contact and placement. Each example preserves failures that required a person or prevented completion.</p>
 <h2>Run or inspect</h2>
 <p>Open <code>modules/Start.html</code> from the full extracted bundle. No account or installation is needed for playback. Use the <strong>Engineering desk</strong> link for the design, mechanical drawing, controls, training and fault replays. In IBM Bob, open the extracted <strong>modules/RoboticsBob</strong> directory with its hidden .bob folder. Keep environments, private inputs and output directories outside it. Use <a href="#arm">installation instructions</a> for CPython 3.12 on macOS arm64.</p>
@@ -407,7 +409,7 @@ python -B -m enterprise verify ../../../flight
 python -B tools/check.py ../../../regression
 </code></pre>
 <p>Open <code>../../../flight/index.html</code>. Save the printed revision independently. Use <code>verify ../../../flight --revision DIGEST</code> with that 64-character SHA-256 value to check a copy. The packaged run lives at <code>../demonstrations</code>. Its recorded revision is in <code>../evidence/enterprise/receipt.json</code>. A consistency result only concerns the artifact. <strong>Production release stays on hold.</strong> In the complete bundle the evidence directory is a sibling of the source folder. Source-only users generate their own evidence.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Run or inspect"><table>
 <thead>
 <tr>
 <th>IBM Bob command</th>
@@ -466,7 +468,7 @@ python -B tools/check.py ../../../regression
 <li>Change realization to zero in <strong>Economics</strong> and observe the payback result. In <strong>Evidence</strong>, reconcile the journal with outstanding business exceptions. A successful delivery of an event cannot resolve a damaged item.</li>
 </ol>
 <h2>System architecture</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: System architecture"><table>
 <thead>
 <tr>
 <th>Layer</th>
@@ -500,7 +502,7 @@ python -B -m enterprise evaluate inv --assignment examples/inventory-assignment.
 <p>To add a full simulation, implement a reviewed module with an explicit entry in the runner allowlist, a measurement summary, event records, an independent receipt check and negative fixtures. Never import modules from a profile, prompt, payload or URL. Extend routing, audit evidence and help together. Run the complete suite in an extracted copy. Use versioned adapters and retain failed experiments.</p>
 <h2>Measures and economics</h2>
 <p><code>kpis.csv</code> and <code>kpis.json</code> expose raw denominators and normalized values. Every workflow reports attempted, physically completed and independently verified counts. Maintenance counts incident workflows. Warehouse counts orders. Assembly counts attempts, including one failed grasp, and separately reports two kit steps. Standalone recovery challenges and fixed-target controls are outside the primary assembly cost model. Avoid summing unlike units across workflows.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Measures and economics"><table>
 <thead>
 <tr>
 <th>Measure</th>
@@ -538,7 +540,7 @@ python -B -m enterprise evaluate inv --assignment examples/inventory-assignment.
 </tbody></table></div>
 <p>The supplied cash example releases 1,440 hours a year. At $45/hour and 50% realization, modeled cash savings are $32,400. After $18,000 annual support, $14,400 remains. A $36,000 setup implies 2.5 years to pay back and a first-year return of −60%. No savings were measured at a customer site. Replace wage, penalty, staffing, power, support and utilization inputs with audited figures. See <a href="#governance">governance</a> and the <a href="#enterprise-review">release assessment</a>.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/enterprise.md">modules/RoboticsBob/docs/enterprise.md</a></footer></article>
-<article id="maintenance" tabindex="-1"><h1>Prove the repair</h1>
+<article id="maintenance" tabindex="-1" aria-label="Maintenance"><h1>Prove the repair</h1>
 <p>Two robots report a fault on one conveyor bearing. The maintenance team gets one order. After the first repair fails, the same order stays open until new measurements pass and an independent supervisor confirms closure.</p>
 <p>This is an executable, disconnected simulation. The readings, roster, clock, approvals, labor and costs are synthetic. The Maximo-compatible service runs locally in SQLite. No equipment, Maximo tenant, technician or external endpoint participates in a replay.</p>
 <h2>Run from the source directory</h2>
@@ -548,7 +550,7 @@ python -B -m unittest discover -s enterprise_tests -p &#39;test_maint*.py&#39; -
 </code></pre>
 <p>The command creates a verified run. Open <code>../../../maintenance-run/maintenance/summary.json</code> to inspect the scenario. Reusing a populated directory fails to preserve evidence. The scenario seed changes sensor noise. The detector and 100 stress cases have separate, fixed seeds.</p>
 <h2>Three-minute walkthrough</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Three-minute walkthrough"><table>
 <thead>
 <tr>
 <th>Time</th>
@@ -593,7 +595,7 @@ python -B -m unittest discover -s enterprise_tests -p &#39;test_maint*.py&#39; -
 <p>Thresholds are fixture choices for this detector. A qualified site owner must define acceptance rules for actual equipment. The local roles demonstrate separation of duties using a fixed roster. They do not authenticate real operators.</p>
 <h2>Stress test</h2>
 <p>The seed table and categories in <code>CASES</code> are pinned by a digest assertion in the test suite. Each case starts from a new database with a single historical closure. Acceptance requires the expected state, category-specific event, correct number of newly persisted orders and closures, and valid evidence on every closed repair. Rows marked open indicate cases where the workflow correctly withheld closure.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Stress test"><table>
 <thead>
 <tr>
 <th>Category</th>
@@ -666,7 +668,7 @@ python -B -m unittest discover -s enterprise_tests -p &#39;test_maint*.py&#39; -
 <p>Wrong-asset trials include 10 nonunique aliases, five aliases mapping to the other conveyor and five conflicting tag IDs. For workflow stress cases, synthetic noise is clipped to two standard deviations so the selected fault drives the result. These are scripted checks of the workflow. Passing all 100 cases provides no field reliability estimate.</p>
 <h3>Detector comparison</h3>
 <p><code>detector.json</code> records training provenance and fitted parameters. <code>detector-comparison.json</code> evaluates on a second synthetic conveyor at higher load and ambient temperature using unclipped noise. Both sensors share the same generating equations across conveyors. This experiment contains no machine audio or site data.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Detector comparison"><table>
 <thead>
 <tr>
 <th>Method</th>
@@ -726,7 +728,7 @@ A7324,10,0.65,21,2.23,37.2,fault
 <p>The original comparison stays in the evidence. A separate candidate uses the same residual model with a more conservative threshold. The target for calibration is half of the 1% alarm budget. The candidate used the 4,975th ordered healthy score out of 5,000 fresh samples, seed 27001. Scores above 2.81963 signal a fault. On new healthy and faulty sets of 5,000 each (80001 and 80002), there were 35 false alarms and 50 misses. Recall was 99.0% and the false-alarm rate was 0.70%. The upper 95% Wilson bound for false alarms was 0.972% and the lower bound for recall was 98.68%, passing the local candidate gates of 1% maximum and 95% minimum respectively.</p>
 <p>See <code>candidate.json</code>. Development followed the first experiment. These are independent noise draws from the same simulator and share its limitations. The candidate has no authority to change the work-order gate, issue a ticket, train from a user&#39;s data or update a live model. Keep the original procedure and seek an independently reviewed field holdout.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/maintenance.md">modules/RoboticsBob/docs/maintenance.md</a></footer></article>
-<article id="warehouse" tabindex="-1"><h1>Warehouse dispatch and shipment evidence</h1>
+<article id="warehouse" tabindex="-1" aria-label="Warehouse dispatch"><h1>Warehouse dispatch and shipment evidence</h1>
 <p>Run a simulated eight-hour shift and a separate 20-pair comparison from the source root with the project Python environment active. Choose a fresh directory outside the source tree.</p>
 <pre><code class="language-sh">python -B -m enterprise warehouse ../../../warehouse-shift --seed 42 --benchmark
 python -B -m unittest enterprise_tests.test_warehouse
@@ -745,7 +747,7 @@ python -B -m unittest enterprise_tests.test_warehouse
 <p>Link loss freezes the disconnected cell. The scheduler can release unpicked work. A loaded unit remains with its carrier. Connectivity checks, cycle counts, rescan review and quarantine incur modeled operator time. The remaining incidents include a conveyor stop, a packing outage, a charger outage, a slow eastbound aisle, an express wave, a revised carrier deadline, a duplicate confirmation and a WMS interruption.</p>
 <p>The model uses point occupancy, nominal drive and standby energy, fixed service times and injected sensor or communication faults. It omits braking dynamics, body sweep, pedestrian tracking, battery thermals, radio propagation and real equipment timing. It cannot establish physical clearance or stop a machine.</p>
 <h2>How the two schedulers differ</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: How the two schedulers differ"><table>
 <thead>
 <tr>
 <th>Decision</th>
@@ -781,7 +783,7 @@ python -B -m unittest enterprise_tests.test_warehouse
 </tbody></table></div>
 <p>Both schedulers use deterministic rules. No online retraining occurs. Neither sees future releases through its ready queue. Every pair uses one immutable demand tape, the same incident schedule, initial batteries, vehicle limits and cost rates. The result includes the tape digest. The runner does not drop unfavorable pairs.</p>
 <h2>Read the evidence</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Read the evidence"><table>
 <thead>
 <tr>
 <th>File in the run</th>
@@ -818,7 +820,7 @@ python -B -m unittest enterprise_tests.test_warehouse
 <p>Guardrails reject a gain associated with more modeled labor, damage, unresolved stock, or inventory variance. Missing duplicate, damage or stock evidence also prevents acceptance. A stock imbalance or illegal traffic step stops the simulation. Labor and damage largely follow the fault fixtures. These checks cannot estimate human effort or damage rates at a customer site.</p>
 <h3>Measured example</h3>
 <p>The CLI offsets the benchmark seed by 1,000. For seed 42 the 20 paired demand sets span 1042 through 1061, separate from scheduling development seeds 42 through 61. All used the same warehouse and disturbance timing. Means are per shift.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Measured example"><table>
 <thead>
 <tr>
 <th>Measure</th>
@@ -869,7 +871,7 @@ python -B -m unittest enterprise_tests.test_warehouse
 </tbody></table></div>
 <p>Both arms recorded 450 seconds of modeled operator labor, one damaged package and zero missing units in every pair. The assumed penalties explain almost all of the cost difference. Adaptive dispatch used more energy in two pairs and recovered more slowly in three. Treat this as a regression exercise on synthetic inputs. A site evaluation would need measured arrival patterns, travel and queue times, battery traces, actual exception labor, station failures, missing-item checks and audited costs.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/warehouse.md">modules/RoboticsBob/docs/warehouse.md</a></footer></article>
-<article id="assembly" tabindex="-1"><h1>Teaching, recovery and connector assembly</h1>
+<article id="assembly" tabindex="-1" aria-label="Assembly and teaching"><h1>Teaching, recovery and connector assembly</h1>
 <p>This experiment asks whether a two-joint waypoint policy trained on square carriers can still sort a reflective part and align a new keyed carrier after the camera and socket move. The task runs on the virtual PicoSCARA with OpenCV, CPU PyTorch and MuJoCo. It has no connection to a physical robot. The default run uses <strong>zero human recordings</strong>.</p>
 <h2>Run and inspect</h2>
 <p>From the source root with the project environment active, choose a new local output directory.</p>
@@ -877,7 +879,7 @@ python -B -m unittest enterprise_tests.test_warehouse
 python -B -m unittest discover -s enterprise_tests -p test_assembly.py -v
 </code></pre>
 <p>Open the local HTML files in the resulting directory. No local server or network is needed.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Run and inspect"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -928,7 +930,7 @@ python -B -m unittest discover -s enterprise_tests -p test_assembly.py -v
 <p>A second camera moves 2.5 mm along X and 21.5 mm along Y with 0.026 rad yaw about the table reference. The stale baseline uses the original mapping. The candidate estimates an affine correction from 12 synthetic pairs by default. It checks coverage, duplicate labels, maximum shift, conditioning, scaling and residuals. Only the moved cell uses the new mapping. In the default experiment the gain comes from this calibration. The original cell keeps its own mapping.</p>
 <p>Direct and diffuse synthetic exposures reveal glare on a depth-isolated part. The detector rejects ambiguous, incomplete and inconsistent masks, and routes reflective and matte parts to different bin coordinates. A simulated underside gauge checks a pin silhouette before insertion. A socket marker is observed separately. These controlled fixtures assume a known top-plane scale, part family, registration points and pin profile.</p>
 <h2>Seed 42 results and acceptance criteria</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Seed 42 results and acceptance criteria"><table>
 <thead>
 <tr>
 <th>Evidence</th>
@@ -977,7 +979,7 @@ python -B -m unittest discover -s enterprise_tests -p test_assembly.py -v
 <p>The run uses simulated motion time plus an illustrative 60 seconds of review. Assumptions are 32 W active, 6 W idle, $0.18/kWh, $9 per elapsed machine hour, $32 per review hour and $1.50 per verified step. None are metered costs or realized returns.</p>
 <p>This is a small, controlled test of transfer within a known work envelope. The same generated scene parameters drive separate sensor and physics fixtures. It does not establish field reliability, arbitrary part recognition, live kinesthetic teaching, continuous recovery under load, flexible cable routing or general manipulation. Physical qualification would require representative recorded trials, calibrated instruments, measured force and electrical acceptance criteria, engineered safeguards and a separately authorized commissioning process.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/assembly.md">modules/RoboticsBob/docs/assembly.md</a></footer></article>
-<article id="arm" tabindex="-1"><h1>Install and run the arm</h1>
+<article id="arm" tabindex="-1" aria-label="Build an arm"><h1>Install and run the arm</h1>
 <p>The project ZIP extracts to <code>bob-for-robotics</code>. Open <code>Start Here.html</code> there. For this guide, change into <code>modules/RoboticsBob</code> and keep its hidden <code>.bob</code> folder. Use a clean extraction for the inventory and IBM Bob trials. Store projects and environments outside the entire package. The examples below assume you started in <code>bob-for-robotics/modules/RoboticsBob</code>. The example archive contains results that can be opened without installing anything.</p>
 <h2>Prepare a development environment</h2>
 <p>The tested host was macOS on Apple silicon, CPython 3.12.13 and the system Clang C++17 compiler. The local runtime uses advisory directory locks on POSIX. Windows is unqualified. Linux with the system GCC C++17 compiler is a porting target. The original diagnostics still run with the Python standard library. For a disconnected host follow the <a href="#onprem">on-premises guide</a> from the package root. The connected instructions below require access to a package index. Core simulation needs no account, GPU, hardware or network after installation.</p>
@@ -1014,7 +1016,7 @@ python -B -m rb verify ../../../short-arm
 <h2>Recovery</h2>
 <p>If a dependency is absent, restore the same verified environment. Run <code>python -B -m rb resume ../../../short-arm</code> to retry through the bundle. Reissue the explicit revision-bound request for the operation. <code>status</code> compares recorded artifact hashes without comparing the current host. <code>verify</code> also checks engine and runtime identities. Any source change, unknown stage directory, altered file, substituted link or unexpected approval claim stops the affected workflow. Preserve the directory for inspection and start a separate build when recovery cannot prove the original identity. Never edit a failed report to continue.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/quickstart.md">modules/RoboticsBob/docs/quickstart.md</a></footer></article>
-<article id="architecture" tabindex="-1"><h1>Architecture and evidence flow</h1>
+<article id="architecture" tabindex="-1" aria-label="Engineering architecture"><h1>Architecture and evidence flow</h1>
 <p>RoboticsBob is a single-user, local engineering workbench. IBM Bob provides the primary interaction through the RoboticsBob mode, project skills and slash commands. The Python application owns validation, workflow state and tool execution. Native adapters own geometry, physics, firmware checks and learning. No device-control plane exists inside the language model or the Python runner.</p>
 <pre><code class="language-mermaid">flowchart LR
   B[IBM Bob] --&gt; P[Read-only MCP planner]
@@ -1038,7 +1040,7 @@ python -B -m rb verify ../../../short-arm
 </code></pre>
 <p>The specification compiler and staged builder share the same parsing and validation code. A concept-only route cannot be executed. <code>workflow.STAGES</code> names prerequisites, ownership and the fixed sequence. A failed stage never marks a downstream result ready. A hash chain binds each committed file set to the previous state. Only a complete verified simulation can be used as an iteration baseline. A new build regenerates all stages. The original project is never silently replaced.</p>
 <h2>Reference lifecycle</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Reference lifecycle"><table>
 <thead>
 <tr>
 <th>Requested step</th>
@@ -1103,7 +1105,7 @@ python -B -m rb verify ../../../short-arm
 </tr>
 </tbody></table></div>
 <h2>Scope of the 28 disciplines</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Scope of the 28 disciplines"><table>
 <thead>
 <tr>
 <th>Domain group</th>
@@ -1148,7 +1150,7 @@ python -B -m rb verify ../../../short-arm
 <p>The <a href="modules/RoboticsBob/integrations/audit.csv">76-entry audit</a> records the declared baseline, actual code, evidence and limitation of each entry. It distinguishes a procedure, an adapter proven on a fixture and an executed local tool. None of the entries carries physical acceptance. The new Arduino, Drake, data and RL checks extend that catalog separately. A provider&#39;s public documentation or the ability to retrieve a source file is insufficient to establish an operational connection.</p>
 <p>IBM documents watsonx Orchestrate agentic workflows <span class="ref">[external reference]</span> with branching, asynchronous work and human participation. A suitable future role is routing a redacted revision and review request to independent reviewers. This release has no configured tenant, cloud action, credential exchange, orchestration deployment or callback. Keep project integrity checks and physical safeguards independent of any workflow service.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/architecture.md">modules/RoboticsBob/docs/architecture.md</a></footer></article>
-<article id="mechanical" tabindex="-1"><h1>Mechanical design and supply review</h1>
+<article id="mechanical" tabindex="-1" aria-label="Mechanical design"><h1>Mechanical design and supply review</h1>
 <p>PicoSCARA uses two horizontal links, a guided lift and opposing fingers. Rotary
 centres sit at heights 110 and 152 mm. The lowered fingers stop 2 mm above the
 nominal work plane. The forearm determines tool yaw. The pick requires a
@@ -1220,7 +1222,7 @@ temporary working directory, reduced environment and 120-second timeout.
 The caller owns OS isolation and package provenance. Tool discovery, failed
 execution, malformed outputs or size mismatch stop the check with nonzero
 exit. No operation uploads files or invokes a printer.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Adapter contracts"><table>
 <thead>
 <tr>
 <th>Adapter</th>
@@ -1285,7 +1287,7 @@ creation. Matching counts cannot prove authenticity, independent acceptance
 or safe fit. Evidence hashes detect changes relative to the supplied ledger.
 The ledger and evidence require independent verification.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/mechanical.md">modules/RoboticsBob/docs/mechanical.md</a></footer></article>
-<article id="controls" tabindex="-1"><h1>PicoSCARA electronics, firmware and telemetry</h1>
+<article id="controls" tabindex="-1" aria-label="Mock controls"><h1>PicoSCARA electronics, firmware and telemetry</h1>
 <p>The verified path runs without actuators. Four joint positions flow from a simulated arm through a 10-bit sensor model, the actual C++ monitor source compiled against a host test harness, a framed serial record and a calibrated diagnostic comparison. Separate tests inject an open interlock mirror and a supply failure. A second build compiles the sketch for the Arduino Uno R3. The code has no flash, motor, enable, brake or safety-reset endpoint.</p>
 <h2>Reproduce the checks</h2>
 <p>From the project root, use the documented Python 3.12 environment including cryptography and a system C++17 compiler.</p>
@@ -1294,7 +1296,7 @@ python -B -m rb.hardware discover
 </code></pre>
 <p>Discovery lists candidate USB serial character device names on macOS and Linux. It opens no device and makes no identity claim. An empty list may also mean a non-USB connection, an unsupported naming scheme or missing permissions.</p>
 <p>The lifecycle builder calls <code>rb.controls.build(spec, directory)</code> followed by <code>attach_urdf(directory, simulation_urdf)</code>. The latter verifies the model against the exact geometry, packages it and checks sibling <code>telemetry.csv</code> if present. The output directory must be fresh. Regenerate the entire stage after a failed build. Model, monitor and electronics are tied to the four named axes in the simulation.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Reproduce the checks"><table>
 <thead>
 <tr>
 <th>Generated file</th>
@@ -1355,7 +1357,7 @@ ros2 launch picoscara_mock mock.launch.py
 </code></pre>
 <p>The signature is 64 raw Ed25519 bytes over ASCII <code>roboticsbob/picoscara/telemetry/v1</code>, one NUL byte, then the original UTF-8 JSON bytes. Use a separate gateway key per device. Retain private keys at the site. The 4 KiB trust object has exactly <code>device</code>, <code>key_hex</code> (32-byte public key in lowercase hexadecimal), <code>firmware_sha256</code> (HEX file digest), <code>configuration_sha256</code> (monitor JSON digest) and <code>calibration_sha256</code>. Compute the latter over the JSON object containing just <code>calibrated_ms</code> and <code>calibration</code>, sorted keys, decimal integers and compact separators. All digests are lowercase hexadecimal. Revoke the trust record after a configuration change or suspected key compromise. Supplying a new trust file is an administrator action. No bundled key grants trust.</p>
 <p>A capture is one strict JSON object of at most 512 KiB. No undeclared fields or duplicate keys are accepted. See <a href="modules/RoboticsBob/rb_tests/test_controls.py">the synthetic fixture and negative tests</a> for executable examples.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Independent gateway contract"><table>
 <thead>
 <tr>
 <th>Field</th>
@@ -1394,7 +1396,7 @@ ros2 launch picoscara_mock mock.launch.py
 <p>Frames use <code>RB1,sequence,tick_ms,A0,A1,A2,A3,permit,supply*XXXX</code> at 115200 baud. Sequence and tick are unsigned 32-bit. Each ADC value is 0–1023. The trailing four uppercase hex characters encode CRC-16/CCITT-FALSE of the bytes before the asterisk. The checksum detects transmission errors. Gateway authentication is separate. Time, joint range, estimated speed and tracking comparisons are diagnostic. Velocity comparison allows one ADC count of quantization error. The synthetic tracking thresholds are 0.05 rad for each rotary joint and 1.5 mm for lift and jaw gap. Real limits require independent determination.</p>
 <p>Exit zero indicates REVIEW of an observation. Exit two indicates HOLD. An invalid signature, stale timestamp, missing drive, sensor problem, diagnostic contact opening, limit issue or tracking failure requires investigation. Capture hashes identify replays. Within the freshness window, rereading a signed packet repeats a review and can never start or authorize an operation. Preserve failed records, isolate under site procedure, correct the source, then obtain fresh data. Motor commands, drive commissioning, real-time monitoring, hardware acceptance and release approval remain external.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/controls.md">modules/RoboticsBob/docs/controls.md</a></footer></article>
-<article id="simulation" tabindex="-1"><h1>PicoSCARA simulation and replay</h1>
+<article id="simulation" tabindex="-1" aria-label="Physics and replay"><h1>PicoSCARA simulation and replay</h1>
 <p>This is an offline tabletop manipulation experiment. Its simulated contacts, loads and positions do not qualify any physical robot. The simulator opens no ports, needs no hardware credentials and sends no device commands.</p>
 <h2>Reproduce a trial</h2>
 <p>Use the platform&#39;s Python 3.12 environment from the package directory. The tested headless dynamics stack used MuJoCo 3.6.0 and NumPy 2.4.6. Use a new output path for each run.</p>
@@ -1409,7 +1411,7 @@ PY
 </code></pre>
 <p>Open <code>trials/nominal/replay.html</code> locally. Play through the motion, scrub a frame or jump to <strong>Transfer</strong>. The arm, jaws, cube yaw and lift plot come from measured simulation samples. The top view cuts away the palm and lift assembly for visibility and draws symmetric jaws from their total measured gap. The destination circle is the commanded XY point. The viewer is self-contained and requires JavaScript. The CSV is the alternative for offline analysis.</p>
 <p>In a complete platform project, <code>simulation/</code> is the analytic reference. The learned rollout is in <code>operation/</code>. Its separate <code>policy-result.json</code> includes error against the requested destination. The physics replay reports error against the predicted command, which can differ.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Reproduce a trial"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -1445,7 +1447,7 @@ PY
 <h2>Coordinates, constraints and dynamics</h2>
 <p>The table is Z = 0. The origin is the shoulder axis and positive elbow rotation is counterclockwise from above. SI units apply throughout the trajectory, CSV and model interfaces. The five-field specification uses millimetres and grams. Supported upper and forearm lengths are 110–130 mm and 90–110 mm. The block is a 20 mm cube weighing 1–20 g. Nominal pickup is (140, 40) mm and placement is (100, 130) mm.</p>
 <p>The starting joint coordinates are (0, 1.45, 0.033, 0.031). The wrist axis follows two planar rotations. <code>sim.ik(spec, x, y)</code> selects the positive elbow solution via the cosine law. <code>sim.fk(spec, shoulder, elbow)</code> returns planar XY. The planner rejects positions outside the arm&#39;s reach and joint limits, within the base and swept tool envelope, or less than 35 mm apart. The end-effector orientation is mechanically coupled to the sum of the two rotations. The cube&#39;s initial yaw follows the exact IK at the <strong>true</strong> cube coordinate. Pick and place commands can differ from true object and goal locations. Arbitrary initial object yaw is outside this benchmark.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Coordinates, constraints and dynamics"><table>
 <thead>
 <tr>
 <th>Axis</th>
@@ -1491,7 +1493,7 @@ PY
 <li>Final XY error at most 3 mm from the placement command. The learned task additionally checks final XY error against the goal.</li>
 </ul>
 <p><code>sim.build(spec, out)</code> raises on failure. <code>sim.run(spec, out, pick=..., place=..., cube=..., fault=...)</code> returns a failure packet for dynamic stops and raises on invalid parameters. Coordinates are two-element pairs in metres. The fault selectors exercise the following outcomes.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Acceptance and failed trials"><table>
 <thead>
 <tr>
 <th>Fault</th>
@@ -1534,7 +1536,7 @@ uv pip install --python ../../../drake-env/bin/python --only-binary :all: drake=
 <h2>Sensitivity sweep</h2>
 <p>Run <code>python -B -m rb_tests.test_sim_sensitivity &gt; sensitivity.json</code> separately from the default test discovery. This optional experiment runs four geometries and loads, each with five commanded pickup offsets. It holds the cube still while shifting the pickup command by zero or ±0.5 mm along one axis. The output includes expected criteria, actual result, telemetry digest and status for every combination. The sweep returns nonzero on failure. Its temporary simulation directories are discarded. Rerun <code>sim.run</code> with the row&#39;s spec, true cube and pickup coordinates to retain an individual trace. The limited perturbations do not bound field reliability.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/simulation.md">modules/RoboticsBob/docs/simulation.md</a></footer></article>
-<article id="learning" tabindex="-1"><h1>From pixels to joint targets</h1>
+<article id="learning" tabindex="-1" aria-label="Policy training"><h1>From pixels to joint targets</h1>
 <p>The tabletop demonstration uses an aligned synthetic cube, a calibrated orthographic overhead fixture and a fixed destination. It does not learn from live cameras. The camera image and MuJoCo scene share the design pose. Perception is a separately generated test fixture. No human recording was used to fit the shipped example.</p>
 <h2>Measurement and annotation</h2>
 <p><code>rb.vision</code> uses OpenCV 5.1.0 on 400 × 400 BGR and millimeter depth arrays. Six control points fit the top-plane homography. Three consecutive frames must contain one visible color component, the expected size, valid depth, matching color and depth centroids, and bounded motion. The result includes a top-surface cloud, height and yaw modulo 90 degrees. This is a single-object pose check with known scale and color. It does not reconstruct arbitrary scenes, resolve occlusion, or estimate an arbitrary grasp. A contrasting object, multiple masks, bad calibration or a depth mismatch requires new evidence.</p>
@@ -1553,7 +1555,7 @@ python -B -m rb iterate ../../../annotated &quot;Design a tabletop arm for a 10 
 <p><code>python -B -m rb rl ../../../centering</code> runs CPU Stable-Baselines3 2.9.2 PPO with Gymnasium 1.2.3 for 4,096 steps at seed 41. The environment represents a signed one-axis alignment error. Actions change it by 1 mm and a bounded episode ends at center or timeout. The JSON table exports actions for all nonterminal offsets. Evaluation covers six starts including two outside the training start distribution. A failed evaluation stops the command. This policy is never loaded into the arm.</p>
 <p>Vision-language-action, robot foundation models and Isaac Lab remain research routes. The current paired XY labels cannot evaluate language, image-conditioned behavior or generalization to a physical camera. Evaluating those models requires a separate license, model pin, hardware profile, representative observations and a held-out task benchmark. No model download, cloud training, or transfer to a robot was performed.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/learning.md">modules/RoboticsBob/docs/learning.md</a></footer></article>
-<article id="navigation" tabindex="-1"><h1>A shared aisle for two mobile robots</h1>
+<article id="navigation" tabindex="-1" aria-label="Navigation"><h1>A shared aisle for two mobile robots</h1>
 <p>This optional lab maps a synthetic room from 45 lidar scans, estimates a survey robot’s position and plans a coordinated exchange of two robots’ starting points. It runs on a fixed fixture offline. No ROS installation, model service, credentials, devices or motion commands are involved.</p>
 <p>From the RoboticsBob project root, use Python 3.12 and a fresh output directory.</p>
 <pre><code class="language-sh">python -B -m rb.navigation ../../../aisle-lab
@@ -1561,7 +1563,7 @@ python -B -m unittest discover -s rb_tests -p &#39;test_navigation.py&#39; -v
 </code></pre>
 <p>Open <code>routes.svg</code> and then inspect rows 5 through 9 by tick in <code>schedule.csv</code>. Robot A heads east across the only opening. Robot B waits just beyond the opening, steps into a side aisle and returns after A passes. The diagram offsets the two lines slightly so you can see both paths. The CSV uses actual integer cell coordinates and holds a parked robot at its goal.</p>
 <h2>What the measurements mean</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: What the measurements mean"><table>
 <thead>
 <tr>
 <th>Measurement</th>
@@ -1617,10 +1619,10 @@ python -B -m unittest discover -s rb_tests -p &#39;test_navigation.py&#39; -v
 <p>Exit code 2 indicates a hold. Resolve invalid or corrupted survey data, unexpected timestamps, impossible paths and occupancy conflicts before retrying in another fresh directory. Do not treat a partially written folder as a valid result. Tests exercise disconnected maps, swap conflicts between samples, sensor faults, false localization, invalid moves, parked goals and reproducible output.</p>
 <p>This is a geometric example for two holonomic discs. It assumes ideal synchronized travel in a static room. It omits acceleration, steering, traction, execution latency, dynamic obstacles, uncertainty inflation, braking, hardware communication and independent protective controls. The computed gaps and tick counts cannot be used as physical safety limits or travel times.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/navigation.md">modules/RoboticsBob/docs/navigation.md</a></footer></article>
-<article id="safety" tabindex="-1"><h1>Trust, release and physical boundaries</h1>
+<article id="safety" tabindex="-1" aria-label="Safety boundaries"><h1>Trust, release and physical boundaries</h1>
 <p><strong>No powered robot or fabrication equipment was connected. This package grants no authority for physical motion.</strong> A site-qualified team must assess the actual application, hardware, hazards and protective measures. The OSHA robot systems overview <span class="ref">[external reference]</span> provides background for that review. Local requirements and actual manufacturer documentation must be established separately. No compliance or safety certification is claimed.</p>
 <h2>Separation of environments</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Separation of environments"><table>
 <thead>
 <tr>
 <th>Environment</th>
@@ -1663,7 +1665,7 @@ python -B -m unittest discover -s rb_tests -p &#39;test_navigation.py&#39; -v
 <p>Site administrators maintain a trusted JSON map from <code>simulation_engineer</code>, <code>safety_reviewer</code> and <code>operator</code> to distinct raw Ed25519 public keys in hexadecimal. Each external signer signs the exact bytes returned by <code>rb.review.message(request, role)</code>. Keep private keys outside the workspace. Return the unchanged request in a JSON object alongside <code>signatures</code>, a role-to-hex-signature map. Use <code>python -B -m rb.review PROJECT --trust SITE_KEYS --review RECEIPT</code>. Unknown roles, reused keys, stale requests, wrong project identity, modified scope and invalid signatures are rejected. The trust map must be provisioned and pinned independently. A self-selected key file proves no authority. This check always returns physical authority false.</p>
 <p>The separate original <a href="modules/RoboticsBob/REVIEW.md">pilot review</a> requires technical, domain and compliance evidence and paired trials. Neither receipt enables hardware. Gateway observation keys use a separate scope and packet format described in <a href="#controls">controls</a>. Losing state, disagreement between physical and simulated sensors or a changed configuration requires a new investigation. No autonomous restart or redeployment is implemented.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/safety.md">modules/RoboticsBob/docs/safety.md</a></footer></article>
-<article id="governance" tabindex="-1"><h1>Review, integration and operations</h1>
+<article id="governance" tabindex="-1" aria-label="Review and governance"><h1>Review, integration and operations</h1>
 <p>Use a verified distribution in a private workspace. Keep records and credentials separate from the assistant, source tree and report. This release is single-user software. File permissions and externally provisioned identities form the local trust boundary. There is no central identity provider, real-time control connection, managed secrets service or production event broker.</p>
 <h2>Approval boundaries</h2>
 <p>The planning layer consumes a constrained record. Only authorized roles can request, approve, repair, verify and close in the maintenance simulator. The fixed roster is synthetic. A caller cannot turn a role string in a sensor reading into authorization. The <a href="#maintenance">Maximo transport profile</a> uses a separate signed request grant. The optional gateway requires site-controlled code to inject the actual transport and replay store. It has no built-in credentials or configured remote route.</p>
@@ -1701,11 +1703,11 @@ python -B -m enterprise serve ../../../flight --revision DIGEST --token-file ../
 <li>Require separate site change control, qualified operator authorization, guarding, independent emergency stops, safety-rated controls, motion limits, stop and restart tests, commissioning evidence and an incident exercise before considering any physical deployment. See <a href="#safety">engineering safety</a>.</li>
 </ol>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/governance.md">modules/RoboticsBob/docs/governance.md</a></footer></article>
-<article id="enterprise-review" tabindex="-1"><h1>Enterprise release assessment · 3.1.0-alpha.1</h1>
+<article id="enterprise-review" tabindex="-1" aria-label="Enterprise assessment"><h1>Enterprise release assessment · 3.1.0-alpha.1</h1>
 <p><strong>Available for offline engineering and simulation. Production, unattended operation and physical deployment are on hold.</strong> The <a href="modules/RoboticsBob/registry/enterprise.json">registry</a> records all eight phases, reusable capabilities, implementation references and evidence locations. The full bundle includes local results. The source ZIP can regenerate them.</p>
 <h2>Starting implementation</h2>
 <p>Before extension, all 168 source inventory entries matched. Both saved engineering projects verified. A clean baseline rerun passed 138 tests plus 15 original evaluation checks. The <a href="#readiness">engineering assessment</a> records digital results, <a href="modules/RoboticsBob/integrations/audit.csv">the integration audit</a> describes 76 prior tool and workflow entries, and <a href="#architecture">the lifecycle design</a> explains the existing pipeline. Its engine files remain unchanged. Earlier evidence lives separately from this release&#39;s tests.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Starting implementation"><table>
 <thead>
 <tr>
 <th>Starting capability</th>
@@ -1756,7 +1758,7 @@ python -B -m enterprise serve ../../../flight --revision DIGEST --token-file ../
 </tbody></table></div>
 <h2>What qualifies this build</h2>
 <p>Use <code>evidence/enterprise/tests.json</code> in the full bundle as the authoritative per-test record. The original four suites and enterprise tests run together. Separate evidence includes local HTTP checks, OpenShift rendering, the paired shift comparison, scripted maintenance scenarios, holdout results, inventory verification and browser checks. No network tenant, cloud deployment, human study or production measurement is included.</p>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: What qualifies this build"><table>
 <thead>
 <tr>
 <th>Capability</th>
@@ -1822,13 +1824,13 @@ python -B -m enterprise serve ../../../flight --revision DIGEST --token-file ../
 <p>The <a href="modules/RoboticsBob/LICENSE">MIT license</a> covers project-owner code under the <a href="#notice">scope notice</a>. There is no feature key, mandatory hosted service or artificial restriction on the local runtime. Implementation, systems integration, managed operation, enterprise support, custom adapters and validated deployment can be sold as separate services.</p>
 <p>For an outcome-based agreement, agree on the input population, independent system of record, time window, cost model, exceptions, dispute process and safety guardrails in advance. For maintenance, count independently verified repairs, deduct reopenings and retain unresolved evidence. For dispatch, include damaged, late and unconfirmed orders and separate penalties from measured labor and energy. For assembly, separate first pass, assisted yield and scrap. Never pay for bypassing an intervention or suppressing a hold.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/enterprise-readiness.md">modules/RoboticsBob/docs/enterprise-readiness.md</a></footer></article>
-<article id="readiness" tabindex="-1"><h1>Release readiness · RoboticsBob 3.0.0-alpha.1</h1>
+<article id="readiness" tabindex="-1" aria-label="Engineering assessment"><h1>Release readiness · RoboticsBob 3.0.0-alpha.1</h1>
 <p><strong>20 December 2026. Local engineering preview. Production HOLD.</strong> This release demonstrates a bounded, offline digital arm lifecycle and a separate mobile navigation fixture. No physical build or live IBM Bob completion is claimed.</p>
 <h2>Baseline rechecked</h2>
 <p>The source was the original personal-partners-v2.0.1 RoboticsBob archive with SHA-256 <code>26af34e9bc7a25906e2b679b77702be639b8f6a39a907b4b5f4c8c2796f823ab</code>. All 94 listed files matched the inventory. The package had 18 project skills, seven commands, 76 catalog entries, three declared direct probes, 73 declared guides and five diagnostic workflows. A fresh run passed 33 core, 12 native and five interface tests plus 15 separately executed checks. The negative posture example held the slide at 41 mm against 40 mm. All 18 paired model cases remained unobserved.</p>
 <p>The source review covered the native package, partner overlays, shared generation path, command and skill surfaces, provider code, permissions, journals, tests, trial material, and the <a href="modules/RoboticsBob/integrations/audit.csv">integration catalog</a>. The old package&#39;s three probes had different scopes. A local CAD coupon ran, while the two API probes had mocked response checks. A guided entry by itself delivered no SDK or hardware verification. No prior production or physical approval was carried forward.</p>
 <h2>Digital evidence</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Digital evidence"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -1894,7 +1896,7 @@ python -B -m enterprise serve ../../../flight --revision DIGEST --token-file ../
 </tbody></table></div>
 <p>The counts cover separate, sometimes overlapping checks. They are not a single success rate. Fixture outputs are model-specific simulations. The 0.0138 mm figure is a numerical residual in that world, not a physical tolerance or accuracy prediction.</p>
 <h2>Release gates</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Release gates"><table>
 <thead>
 <tr>
 <th>Category</th>
@@ -1935,7 +1937,7 @@ python -B -m enterprise serve ../../../flight --revision DIGEST --token-file ../
 </ol>
 <p><strong>Disposition</strong> — evaluate locally with the supplied examples. Keep pilot, fabrication, hardware, autonomous operation and production decisions on hold.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/readiness.md">modules/RoboticsBob/docs/readiness.md</a></footer></article>
-<article id="openshift" tabindex="-1"><h1>Offline OpenShift Job template</h1>
+<article id="openshift" tabindex="-1" aria-label="OpenShift template"><h1>Offline OpenShift Job template</h1>
 <p>The template describes a single simulated enterprise demo with its paired benchmark. Its image reference is an inert placeholder. The checks here only render local manifests and inspect their contents. No image was built or published, and no cluster admission, execution or isolation test was performed.</p>
 <h2>Inspect locally</h2>
 <p>From the source root, with the project Python environment and the OpenShift CLI available, run the following read-only checks.</p>
@@ -1955,7 +1957,7 @@ python -B -m unittest enterprise_tests.test_openshift
 <p><code>deploy/Containerfile</code> expects the repository root as context and two site-selected local image references, <code>PYTHON_IMAGE</code> and <code>WHEELS_IMAGE</code>. The first must supply Linux CPython 3.12, venv, pip, SQLite and the native runtime libraries required by the chosen wheels. The second supplies <code>/wheelhouse</code> with a reviewed CPU-compatible Linux wheel set including all transitive dependencies. Pin both site inputs by digest. The recipe installs the project&#39;s pinned direct dependencies from local wheels only and runs <code>pip check</code>. The macOS lock is copied solely because the evidence manifest includes its digest. It cannot resolve Linux dependencies.</p>
 <p>Before using the template in a controlled environment, independently verify the Linux wheel hashes, licenses and provenance, build with networking disabled, scan the resulting image, and confirm arbitrary-UID startup and complete demo readback on the target platform. The static tests cannot establish runtime compatibility, scheduling capacity, network isolation or hardware safety.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/openshift.md">modules/RoboticsBob/docs/openshift.md</a></footer></article>
-<article id="trials" tabindex="-1"><h1>Evaluate two Bob configurations</h1>
+<article id="trials" tabindex="-1" aria-label="Client trial plan"><h1>Evaluate two Bob configurations</h1>
 <p>This procedure compares human observations from installed Bob sessions. Run it in a fresh, private copy of the extracted package. It does not call a model. The offline examples and unit tests cannot supply these observations.</p>
 <h2>What this measures</h2>
 <p>These are guided workflow trials. The example names and practice material can suggest outcomes. Use real operation traces to check that the right input was processed. Agreement with an answer key alone cannot establish tool use. For a separate blind study, freeze new prompts, neutral filenames and unseen inputs under another protocol.</p>
@@ -1981,7 +1983,7 @@ Obtain independent deployment evidence for each arm. Use an administrator-confir
 </ul>
 <p>For every failure, retain the prior round in a controlled evidence store, record the symptom and owner, add a reproducible regression case, fix the cause, then repeat the comparison in a clean copy. Repeat when the package, policy, model, client or permissions change. Keep profiles, observations and scored plans private. Review the deployed configuration and evidence provenance independently. Local hashes establish consistency only. A reviewer can enter incorrect scores, and this checker cannot authenticate an operator, determine the truth of a note or approve deployment.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/TRIALS.md">modules/RoboticsBob/TRIALS.md</a></footer></article>
-<article id="developer" tabindex="-1"><h1>Develop, verify and release</h1>
+<article id="developer" tabindex="-1" aria-label="Development and tests"><h1>Develop, verify and release</h1>
 <p>Use a clean working copy and keep reports outside it. The original offline Python APIs remain available through partner.py, engine.py and robotics.py. The expanded package uses Python 3.12, the <a href="modules/RoboticsBob/requirements-macos-arm64.lock">platform lock</a>, native C++17, and a POSIX working directory. Review optional native tools before enabling them. Private inputs must never be packaged.</p>
 <h2>Extend the application</h2>
 <ul>
@@ -2004,7 +2006,7 @@ python -B -m rb.hardware discover
 <p>The runner creates a fresh directory under the current account. It obtains an exclusive directory lock before advancing. Each stage executes inside a temporary subdirectory, commits by rename, and checkpoints a digest chain in state.json. The metadata includes source and library versions, stage dependencies in code and the explicit parent revision. The journal records UTC stage events, including failed attempts. It is deliberately outside the stage hash chain. After an interruption an untracked destination blocks automatic reuse. Retain it for diagnosis, restore a known-good copy or begin a new revision. Hashes detect accidental drift. Independent attestation requires trusted signers.</p>
 <p>A strict verify checks the package&#39;s runtime code, Python patch level, tracked Python libraries and all declared stage files. An unhealthy build emits HOLD and returns nonzero. A deliberate change belongs in a new directory. Give the operator the previous valid project&#39;s identity for rollback. A previous folder is never promoted to hardware.</p>
 <h2>Remaining executable contracts</h2>
-<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<div class="table" tabindex="0" role="region" aria-label="Table: Remaining executable contracts"><table>
 <thead>
 <tr>
 <th>Operation</th>
@@ -2052,7 +2054,7 @@ python -B -m rb.hardware discover
 <p>Work on a reviewed export without version control metadata or local profiles. After changes, inspect every staged file before rebuilding the inventory. Run <code>python -B tools/audit.py</code>, then <code>python -B tools/manifest.py</code>, then the tests. Create a deterministic archive with <code>python -B tools/archive.py ../../../candidate.zip</code>. The archiver rejects changed files. Compare a second archive and rerun the tests from a clean extraction. Generated CAD timestamps are normalized. Event UTC times and measurement noise can differ across machines. Reproduce numerical thresholds and verify inputs on every new platform.</p>
 <p>The included GitHub Actions workflow tests a clean source export and saves a digital candidate only. It has not run on a remote CI service. Publication, cloud access and physical deployment are outside the workflow. The original GitHub project generates personal packages from a family-wide generator. This standalone derivative is distributed separately and will not be regenerated by that upstream pipeline without an explicit integration change.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/docs/developer.md">modules/RoboticsBob/docs/developer.md</a></footer></article>
-<article id="notice" tabindex="-1"><h1>Scope of the MIT license</h1>
+<article id="notice" tabindex="-1" aria-label="License scope"><h1>Scope of the MIT license</h1>
 <p>The project owner applies LICENSE to the RoboticsBob code they own in this release, including the enterprise modules and their supporting instructions. The generic copyright line identifies the owner without assuming a legal name. Retain existing attribution. Resolve uncertain provenance before redistribution. The older mock ROS manifest retains its NOASSERTION metadata so its verified engineering revision and existing design records stay reproducible.</p>
 <p>This grant covers only rights held by that owner. It does not relicense third-party code or data, employer-owned contributions, user inputs, research publications, models, product documentation, brand names or services. Package dependencies have their own terms. The dependency lists do not distribute those packages. The opportunity ratings and links derive from the supplied enterprise opportunity scorecard. Treat them as research inputs and review rights to that material separately before publishing. No vendor affiliation, endorsement or deployment authorization is implied.</p>
 <footer>Original document &nbsp; <a href="modules/RoboticsBob/NOTICE.md">modules/RoboticsBob/NOTICE.md</a></footer></article>
@@ -2078,6 +2080,6 @@ search.addEventListener('input',()=>{
  found.textContent=q?links.filter(a=>!a.hidden).length+' matching chapters':''
 });
 window.addEventListener('hashchange',show);
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash&&a.pathname===location.pathname){e.preventDefault();show()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.className==='skip'){e.preventDefault();articles.find(x=>!x.hidden).focus();return}if(a&&a.hash&&a.hash===location.hash&&a.pathname===location.pathname){e.preventDefault();show()}});
 show();
 </script></body></html>
