@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "inventory_sha256": "0bc45b0b80e94d3aff0ed7289c6e0edfc5ddd52a6ef61a141d6f88a31ccb1490",
+  "inventory_sha256": "e315c1d01078f152510b707f97a133a2a448af35a438c3a06c94575e6ce5d523",
   "profiles": {
     "baseline": null,
     "challenger": null
