@@ -1,6 +1,6 @@
 {
   "scope": "macOS arm64 and CPython 3.12.16, independent source extraction on the same host",
-  "source_zip_sha256": "c9c130a959f222be5c6304723f55e553288ead3b4d761313e8696e360b3b0a99",
+  "source_zip_sha256": "48f71ab745212d8eceb03771d7537ec74bf7a135223d45e180a2235cf692d99b",
   "source_archives_identical": true,
   "ledger_equal": true,
   "reference": "bbbcab3ce4bd7ccbf77b2dcc2f37e2f836694a603fcec07799d9bfaf33a26c1d",

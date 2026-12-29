@@ -30,6 +30,33 @@ Open `../../../flight/index.html`. Save the printed revision independently. Use 
 
 All three workflow commands use seed 42 by default. The combined runner uses the same entry points. Without `--benchmark` the dashboard shows one paired warehouse shift. A full replay takes wall time separate from the simulated shift length. The optional calibration CSV, virtual operator recording and review API are described in their respective guides. The [OpenShift Job](openshift.md) is a local template awaiting build, admission and network testing.
 
+## Run simulations from IBM Bob
+
+An optional local server lets Bob run these simulations as tools and explain the saved results. It adds four tools to the eight engineering and diagnostic tools.
+
+| Tool | What it does | Writes files |
+|---|---|---|
+| `roboticsbob_run_simulation` | Runs `maintenance`, `warehouse`, `assembly` or `benchmark` with a seed | A new run in the results directory |
+| `roboticsbob_list_runs` | Lists finished and unfinished runs | No |
+| `roboticsbob_read_run` | Checks a run, then returns measures, comparison, shortfalls and open issues | No |
+| `roboticsbob_verify_run` | Checks a run against the revision recorded when it finished | No |
+
+Choose an absolute results directory outside the package. With the project environment active, print the configuration.
+
+```sh
+python -B simulation_server.py --config --results "$HOME/roboticsbob-runs"
+```
+
+This creates the results directory if needed and prints a disabled entry. It changes no Bob settings. After reviewing the paths, add the entry to the project's `.bob/mcp.json` in a working copy and enable it in Bob. Keep the original extraction unchanged for verification and trials. See [IBM's MCP configuration guide](https://bob.ibm.com/docs/ide/configuration/mcp/mcp-in-bob).
+
+Try these requests in the RoboticsBob mode:
+
+- Run the warehouse simulation with seed 42. Which dispatcher missed fewer orders?
+- Run the 20-shift benchmark with seed 42. Did anything get worse?
+- Run the maintenance simulation with seed 42. Did the detector stay within its false alarm limit?
+
+Keep `alwaysAllow` empty so Bob asks before each call. A run stops after 50 seconds, before Bob's default one-minute limit. A stopped or failed run stays in the directory without a manifest and is not evidence. The server never overwrites a run and holds at 100 runs. An operator archives old runs. A run also stops verifying if this package changes, so start a new one after an upgrade. A saved revision detects later changes. It does not prove who created the run.
+
 ## Demonstrate the business result
 
 1. In **Maintenance**, open C101. The first alert is joined with another vendor's observation. A lost create response triggers readback. Follow W4 through a failed repair, a stale reading, a successful second inspection and separate supervisor approval. Switch to C102 to see W3 reused. Check the 100-case benchmark and the detector warning separately.

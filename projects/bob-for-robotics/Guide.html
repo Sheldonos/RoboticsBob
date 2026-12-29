@@ -459,6 +459,48 @@ python -B tools/check.py ../../../regression
 </tr>
 </tbody></table></div>
 <p>All three workflow commands use seed 42 by default. The combined runner uses the same entry points. Without <code>--benchmark</code> the dashboard shows one paired warehouse shift. A full replay takes wall time separate from the simulated shift length. The optional calibration CSV, virtual operator recording and review API are described in their respective guides. The <a href="#openshift">OpenShift Job</a> is a local template awaiting build, admission and network testing.</p>
+<h2>Run simulations from IBM Bob</h2>
+<p>An optional local server lets Bob run these simulations as tools and explain the saved results. It adds four tools to the eight engineering and diagnostic tools.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Run simulations from IBM Bob"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Writes files</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>roboticsbob_run_simulation</code></td>
+<td>Runs <code>maintenance</code>, <code>warehouse</code>, <code>assembly</code> or <code>benchmark</code> with a seed</td>
+<td>A new run in the results directory</td>
+</tr>
+<tr>
+<td><code>roboticsbob_list_runs</code></td>
+<td>Lists finished and unfinished runs</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>roboticsbob_read_run</code></td>
+<td>Checks a run, then returns measures, comparison, shortfalls and open issues</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>roboticsbob_verify_run</code></td>
+<td>Checks a run against the revision recorded when it finished</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>Choose an absolute results directory outside the package. With the project environment active, print the configuration.</p>
+<pre><code class="language-sh">python -B simulation_server.py --config --results &quot;$HOME/roboticsbob-runs&quot;
+</code></pre>
+<p>This creates the results directory if needed and prints a disabled entry. It changes no Bob settings. After reviewing the paths, add the entry to the project&#39;s <code>.bob/mcp.json</code> in a working copy and enable it in Bob. Keep the original extraction unchanged for verification and trials. See IBM&#39;s MCP configuration guide <span class="ref">[external reference]</span>.</p>
+<p>Try these requests in the RoboticsBob mode:</p>
+<ul>
+<li>Run the warehouse simulation with seed 42. Which dispatcher missed fewer orders?</li>
+<li>Run the 20-shift benchmark with seed 42. Did anything get worse?</li>
+<li>Run the maintenance simulation with seed 42. Did the detector stay within its false alarm limit?</li>
+</ul>
+<p>Keep <code>alwaysAllow</code> empty so Bob asks before each call. A run stops after 50 seconds, before Bob&#39;s default one-minute limit. A stopped or failed run stays in the directory without a manifest and is not evidence. The server never overwrites a run and holds at 100 runs. An operator archives old runs. A run also stops verifying if this package changes, so start a new one after an upgrade. A saved revision detects later changes. It does not prove who created the run.</p>
 <h2>Demonstrate the business result</h2>
 <ol>
 <li>In <strong>Maintenance</strong>, open C101. The first alert is joined with another vendor&#39;s observation. A lost create response triggers readback. Follow W4 through a failed repair, a stale reading, a successful second inspection and separate supervisor approval. Switch to C102 to see W3 reused. Check the 100-case benchmark and the detector warning separately.</li>
@@ -1001,7 +1043,7 @@ python -B -m rb verify ../../../PicoSCARA-demo
 <li>Use <code>/roboticsbob-demo</code> for the fixed offline fixture, or <code>/roboticsbob-build</code> for a distinct design. Review proposed local commands. Use explicit argument vectors when passing untrusted data. Do not paste model output into a shell. Inspect the assumed fields in spec/requirements.json.</li>
 <li>Use <code>/roboticsbob-policy</code> and <code>/roboticsbob-verify</code> for evidence. For sensor exports keep using <code>/roboticsbob-start</code>, <code>-match</code>, <code>-inspect</code>, <code>-trace</code>, <code>-reconcile</code>, <code>-compare</code> and <code>-handoff</code> with the roboticsbob prefix. See <a href="modules/RoboticsBob/LAB.md">LAB.md</a>.</li>
 </ol>
-<p>The existing optional server exposes the five diagnostic tools. For eight read-only tools instead, run <code>python -B -m rb.bob --config</code>. Review the printed local interpreter and script and use this entry in a separate project profile if the client supports it. Keep automatic approvals empty. Configuration generation does not enable a server. The opt-in tools add concept planning, analytic reach and sequence preview. No file, shell, device or deployment operation is exposed over MCP. The original lab command tests the disabled default configuration. Preserve a clean copy for trials.</p>
+<p>The existing optional server exposes the five diagnostic tools. For eight read-only tools instead, run <code>python -B -m rb.bob --config</code>. Review the printed local interpreter and script and use this entry in a separate project profile if the client supports it. Keep automatic approvals empty. Configuration generation does not enable a server. The opt-in tools add concept planning, analytic reach and sequence preview. No file, shell, device or deployment operation is exposed by these eight tools. A separate opt-in server can also <a href="#enterprise">run the enterprise simulations from Bob</a>. The original lab command tests the disabled default configuration. Preserve a clean copy for trials.</p>
 <h2>Build a variation and inspect the candidate</h2>
 <p>Use an unused directory for every revision. These examples are fixed, trusted inputs.</p>
 <pre><code class="language-sh">python -B -m rb iterate ../../../short-arm &quot;Model a tabletop arm with first link 115 mm and second link 95 mm to pick and place an 8 gram cube.&quot; --previous ../../../PicoSCARA-demo
@@ -1655,7 +1697,7 @@ python -B -m unittest discover -s rb_tests -p &#39;test_navigation.py&#39; -v
 <h2>Security model</h2>
 <ul>
 <li>The mode is guidance. Isolate terminals, dependencies and native parsers in a trusted workspace with no sensitive data, credentials or actuator network. Terminal permissions exceed file edit restrictions. Keep MCP automatic consent empty. Restrict commands at the host. Do not treat model refusal as isolation.</li>
-<li>The engineering MCP surface accepts only structured read-only calls. The project runner uses fixed operations. It never runs a user formula, downloaded graph, externally supplied script or tool named in the prompt. Treat user records and upstream instructions as untrusted. Work only with reviewed exports. The package does not provide a general hostile-file sandbox.</li>
+<li>The engineering MCP surface accepts only structured read-only calls. The separate simulation server adds one tool that writes. It starts a listed simulation with a numeric seed and saves a new run in the results directory chosen by the operator. It accepts no path or command. The project runner uses fixed operations. It never runs a user formula, downloaded graph, externally supplied script or tool named in the prompt. Treat user records and upstream instructions as untrusted. Work only with reviewed exports. The package does not provide a general hostile-file sandbox.</li>
 <li>Python imports, the system C++ compiler, native libraries, optional approved toolchain paths and their installed configuration are trusted code. Keep them administrator-controlled. Never give end users write access to executable paths in a shared deployment.</li>
 <li>Tripo and Onshape retain separate read-only client probes. They are never invoked by this build. Use scoped credentials through approved secret injection only. Never place tokens, private keys, live traces, access profiles or identifiable records in the package, agent input or CI. Access to the review key store belongs outside the application.</li>
 <li>Local manifests check consistency, not authorship. A user with write access could rewrite a project and its hashes. Keep accepted digests independently, use a protected evidence store and verify signed receipts. Logs contain stages, status and UTC time. They are local records, not tamper-proof audit infrastructure.</li>
