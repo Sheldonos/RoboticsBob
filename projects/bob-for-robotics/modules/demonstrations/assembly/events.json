@@ -51,7 +51,7 @@
     "actor": "learner",
     "data": {
       "analytic_waypoints": 320,
-      "max_registration_error_mm": 0.16817070636729609,
+      "max_registration_error_mm": 0.16817070636729844,
       "operator_corrections": 0,
       "operator_waypoints": 0,
       "synthetic_corrections": 12,

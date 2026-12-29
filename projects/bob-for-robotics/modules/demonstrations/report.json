@@ -1,10 +1,10 @@
 {
   "contracts": 225,
   "elapsed_wall_s": {
-    "assembly": 9.22679,
-    "maintenance": 0.3776,
-    "paired": 7.64329,
-    "warehouse": 0.48999
+    "assembly": 8.82803,
+    "maintenance": 0.23541,
+    "paired": 4.87569,
+    "warehouse": 0.31893
   },
   "environment": "offline-simulation",
   "investment": {
@@ -61,7 +61,7 @@
     "lost_reply_recovered": true,
     "pending": 0,
     "scope": "local transactional event projections, no enterprise network writes",
-    "tip": "1cf40bd9a17f2be61b53885d03daeb0d74cfc1f32d8f693f101fbc4b1bf9fd5a"
+    "tip": "2ddad384dc918d75684425141221c0d5982c75998933cb08d2c0cea4781e9395"
   },
   "kpis": {
     "assembly": {
@@ -186,7 +186,7 @@
   "physical_authorized": false,
   "production_release": "HOLD",
   "seed": 42,
-  "source": "19f148936bb3eee5873f71ed515ae68cb3c39caa5b5936b3e3eaf8e17ad891fe",
+  "source": "e4628d943cfd32a7ffd760eedf57f72f83cb562fd1e4efa7108056185ac950a2",
   "version": "3.1.0-alpha.1",
   "workflows": [
     "maintenance",
