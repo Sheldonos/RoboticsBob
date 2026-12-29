@@ -2,7 +2,6 @@
 
 These checks cover the markup in each template. They do not replace a browser scan or a review
 with assistive technology. Run IBM Equal Access on the rendered pages before each release.
-The arm replay template in rb/ is not covered. Changing it requires new saved arm projects.
 """
 
 import ast
@@ -13,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = {
+    "replay": ("rb/sim_replay.py", "_PAGE", "__FRAMES__"),
     "comparison": ("enterprise/assembly_replay.py", "PAGE", "__DATA__"),
     "teach": ("enterprise/assembly_teach.py", "TEMPLATE", "__SCENE__"),
     "warehouse": ("enterprise/warehouse_replay.py", "TEMPLATE", "__SHIFT__"),
@@ -166,7 +166,7 @@ class Accessibility(unittest.TestCase):
         self.assertGreaterEqual(contrast(ring.group(1), colors(css)("var(--navy)")), 3)
 
     def test_sliders_describe_time(self):
-        for key in ("comparison", "warehouse"):
+        for key in ("replay", "comparison", "warehouse"):
             with self.subTest(page=key):
                 path, name, _ = TEMPLATES[key]
                 self.assertIn("aria-valuetext", constant(path, name))

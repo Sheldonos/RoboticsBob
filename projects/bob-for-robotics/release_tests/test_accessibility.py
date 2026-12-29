@@ -1,10 +1,13 @@
-"""Static accessibility checks for the four entry pages.
+"""Static accessibility checks for the four entry pages and the saved arm replays.
 
 These cover markup and color values. They do not replace a browser scan or a review with
 assistive technology.
 """
 
+import hashlib
+import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -77,6 +80,56 @@ class EntryPages(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertIn("border:1px solid #708886", read(name))
         self.assertGreaterEqual(contrast("708886", "f6f5ef"), 3)
+
+
+class SavedArmReplays(unittest.TestCase):
+    """The saved pages come from rb/sim_replay.py. Rebuild them when anything in rb/ changes."""
+
+    def pages(self):
+        modules = ROOT / "modules"
+        found = [
+            p
+            for name in ("PicoSCARA", "Short-arm", "demonstrations/assembly")
+            for p in sorted((modules / name).rglob("replay.html"))
+        ]
+        self.assertEqual(len(found), 22)
+        return found
+
+    def test_focus_ring_and_limit_line_contrast(self):
+        for page in self.pages():
+            with self.subTest(page=page.relative_to(ROOT).as_posix()):
+                html = page.read_text(encoding="utf-8")
+                ring = re.search(r":focus-visible\{outline:3px solid #([0-9a-f]{6})", html)
+                line = re.search(r'stroke="#([0-9a-f]{6})" stroke-dasharray="4 4"', html)
+                for color in (ring, line):
+                    self.assertIsNotNone(color)
+                    self.assertGreaterEqual(contrast(color.group(1), "ffffff"), 3)
+
+    def test_slider_and_phases_are_described(self):
+        for page in self.pages():
+            with self.subTest(page=page.relative_to(ROOT).as_posix()):
+                html = page.read_text(encoding="utf-8")
+                self.assertIn('aria-label="Replay position"', html)
+                self.assertIn("setAttribute('aria-valuetext'", html)
+                self.assertIn('role="group" aria-label="Jump to phase"', html)
+
+    def test_arm_projects_match_the_packaged_engine(self):
+        source = ROOT / "modules/RoboticsBob"
+        files = [source / "engine.py", source / "partner.py", *sorted((source / "rb").rglob("*"))]
+        code = {
+            p.relative_to(source).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in files
+            if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
+        }
+        sys.path.insert(0, str(source))
+        try:
+            from rb.common import canonical
+        finally:
+            sys.path.remove(str(source))
+        engine = hashlib.sha256(canonical(code)).hexdigest()
+        for name in ("PicoSCARA", "Short-arm"):
+            state = json.loads((ROOT / "modules" / name / "state.json").read_text())
+            self.assertEqual(state["software"]["engine_sha256"], engine, f"rebuild {name}")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ The project ZIP extracts to `bob-for-robotics`. Open `Start Here.html` there. Fo
 
 The tested host was macOS on Apple silicon, CPython 3.12.13 and the system Clang C++17 compiler. The local runtime uses advisory directory locks on POSIX. Windows is unqualified. Linux with the system GCC C++17 compiler is a porting target. The original diagnostics still run with the Python standard library. For a disconnected host follow the [on-premises guide](../../../onprem/README.md) from the package root. The connected instructions below require access to a package index. Core simulation needs no account, GPU, hardware or network after installation.
 
-For the full distribution, from `modules/RoboticsBob` in a POSIX shell with CPython 3.12 and pip installed, use a new environment. Use the same Python patch version to verify the included runs.
+For the full distribution, from `modules/RoboticsBob` in a POSIX shell with CPython 3.12 and pip installed, use a new environment. Use the same Python patch version to verify the included runs. The saved PicoSCARA and Short-arm projects were rebuilt with CPython 3.12.16, so `verify` accepts them only on that version.
 
 ```sh
 shasum -a 256 -c SHA256SUMS

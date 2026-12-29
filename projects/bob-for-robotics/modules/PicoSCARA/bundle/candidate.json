@@ -19,7 +19,7 @@
   },
   "scope": "local data-only package",
   "software": {
-    "engine_sha256": "b11fd8640922e157d3c2b8e6291df6da84ef38308921de2152b75d924d7bfe27",
+    "engine_sha256": "23973ad511cbf327a3a9fdc7f657773c8beb558586b5eecd9ee44b57033ef788",
     "packages": {
       "cadquery": "2.8.0",
       "cryptography": "51.0.1",
@@ -32,7 +32,7 @@
       "pyarrow": "23.0.1",
       "torch": "2.10.0"
     },
-    "python": "3.12.13",
+    "python": "3.12.16",
     "release": "3.0.0-alpha.1"
   },
   "target": "simulation"
